@@ -1,4 +1,4 @@
-const CACHE_NAME = "salma-hsc-v12";
+const CACHE_NAME = "salma-hsc-v13";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
@@ -15,7 +15,6 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  // GitHub API রিকোয়েস্ট ক্যাশ না করে সরাসরি নেটওয়ার্ক থেকে নেবে
   if (e.request.url.includes("api.github.com")) return;
   e.respondWith(
     caches.match(e.request).then((cached) => {
