@@ -1,5 +1,4 @@
-js
-const CACHE_NAME = "salma-hsc-v7";
+const CACHE_NAME = "salma-hsc-v9";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
@@ -31,4 +30,3 @@ self.addEventListener("fetch", (e) => {
     })
   );
 });
-
