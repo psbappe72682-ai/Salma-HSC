@@ -63,22 +63,23 @@ body.dark-mode .chapter-tab.active { background: var(--card-bg); color: #66bb6a;
 .reader-view.active { display: flex; }
 .reader-topbar { background-color: #1c4e73; color: white; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 5; }
 .reader-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.reader-top-left h3 { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+.reader-top-left h3 { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
 .reader-top-left p { font-size: 12px; opacity: 0.85; }
-.reader-actions { display: flex; align-items: center; gap: 12px; }
-.reader-icon-btn { background: none; border: none; color: white; font-size: 19px; cursor: pointer; padding: 2px; }
+.reader-actions { display: flex; align-items: center; gap: 10px; }
+.reader-icon-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; padding: 2px; }
 #cacheIndicator { display: none; background: rgba(255,255,255,0.22); color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 10px; white-space: nowrap; }
-.reader-stage { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at center, #dfe6ee 0%, #b8c4d0 100%); perspective: 1600px; perspective-origin: 50% 50%; display: flex; align-items: center; justify-content: center; padding: 8px; touch-action: pan-y; user-select: none; }
-body.dark-mode .reader-stage { background: radial-gradient(circle at center, #1a1a24 0%, #09090d 100%); }
+/* পেজকে বড় ও ফুল-ব্লিড করার জন্য প্যাডিং ০ */
+.reader-stage { flex: 1; position: relative; overflow: hidden; background: #e9edf2; perspective: 1600px; perspective-origin: 50% 50%; display: flex; align-items: center; justify-content: center; padding: 0; touch-action: none; user-select: none; }
+body.dark-mode .reader-stage { background: #0d0d12; }
 .book-holder { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
-.page-sheet { position: absolute; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 4px 10px 10px 4px; box-shadow: -4px 0 12px rgba(0,0,0,0.25), 4px 4px 16px rgba(0,0,0,0.2); transform-origin: left center; backface-visibility: hidden; overflow: hidden; }
-.page-sheet img { width: 100%; height: 100%; object-fit: contain; background: #fff; pointer-events: none; }
+.page-sheet { position: absolute; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 0; box-shadow: none; transform-origin: left center; backface-visibility: hidden; overflow: hidden; }
+.page-sheet img { width: 100%; height: 100%; object-fit: contain; background: #fff; pointer-events: none; transform-origin: center center; will-change: transform; }
 .page-placeholder { width: 100%; height: 100%; background: #fdfdfd; color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; border-left: 8px solid #d5dde5; }
 .page-placeholder h4 { font-size: 22px; color: #1c4e73; margin-bottom: 10px; }
 .page-placeholder p { font-size: 15px; color: #666; line-height: 1.6; max-width: 280px; }
 .spinner { width: 42px; height: 42px; border: 4px solid #e0e6ed; border-top-color: #1c4e73; border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 16px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.page-sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0.02) 25%, rgba(255,255,255,0.25) 85%, rgba(0,0,0,0.12)); pointer-events: none; }
+.page-sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.12), rgba(0,0,0,0.01) 20%, rgba(255,255,255,0.16) 88%, rgba(0,0,0,0.08)); pointer-events: none; opacity: 0.55; }
 .flip-shadow { position: absolute; inset: 0; background: linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 60%); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 .reader-bottombar { background: #f4f6f9; border-top: 1px solid #d7dfe7; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 5; }
 body.dark-mode .reader-bottombar { background: #1a1a24; border-top-color: #2c2c3e; }
@@ -88,6 +89,14 @@ body.dark-mode .page-nav-btn { background: #2b2b40; color: #9fa8da; }
 .page-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .page-pill { flex: 1; background: #e3ebf3; color: #1c4e73; border-radius: 18px; padding: 10px 14px; text-align: center; font-size: 16.5px; font-weight: 700; border: none; cursor: pointer; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
 body.dark-mode .page-pill { background: #2b2b40; color: #c5cae9; }
+/* ====== Immersive ফুলস্ক্রিন রিডিং ====== */
+.reader-view.immersive .reader-topbar,
+.reader-view.immersive .reader-bottombar { display: none; }
+.reader-exit-fs { display: none; position: absolute; top: 12px; right: 12px; z-index: 50; background: rgba(0,0,0,0.55); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 18px; cursor: pointer; }
+.reader-view.immersive .reader-exit-fs { display: flex; align-items: center; justify-content: center; }
+/* ====== Inline zoom pill ====== */
+#inlineZoomPill { display: none; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(0,0,0,0.72); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; }
+/* ====== অন্যান্য ====== */
 .subject-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--icon-bg); margin-bottom: 10px; border-radius: 12px; text-decoration: none; color: var(--text-color); font-weight: 500; }
 .open-badge { background: var(--primary); color: white; padding: 4px 10px; border-radius: 8px; font-size: 12px; border: none; cursor: pointer; }
 .gpa-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
@@ -172,7 +181,7 @@ body.dark-mode .install-note { color: #ccc; }
       <div class="chapter-topbar">
         <button class="back-btn" onclick="backToBookList()">←</button>
         <div>
-          <h3 id="chapterSubjectName">বাংলা ব্যাকরণ</h3>
+          <h3 id="chapterSubjectName">বাংলা ১ম পত্র</h3>
           <p id="chapterSubtitle">২০২৬ সালের নতুন বই</p>
         </div>
       </div>
@@ -190,6 +199,8 @@ body.dark-mode .install-note { color: #ccc; }
         </div>
         <div class="reader-actions">
           <span id="cacheIndicator"></span>
+          <button class="reader-icon-btn" id="soundToggleBtn" title="সাউন্ড" onclick="toggleSoundQuick()">🔊</button>
+          <button class="reader-icon-btn" title="Fullscreen" onclick="toggleImmersive()">⛶</button>
           <button class="reader-icon-btn" title="Zoom" onclick="openZoom()">🔍</button>
           <button class="reader-icon-btn" title="ডার্ক মোড" onclick="document.body.classList.toggle('dark-mode')">🌙</button>
           <button class="reader-icon-btn" title="সেটিংস" onclick="openModal('settingsModal')">⋮</button>
@@ -197,6 +208,8 @@ body.dark-mode .install-note { color: #ccc; }
       </div>
       <div class="reader-stage" id="readerStage">
         <div class="book-holder" id="bookHolder"></div>
+        <button class="reader-exit-fs" onclick="toggleImmersive()" title="বের হোন">⤢</button>
+        <button id="inlineZoomPill" onclick="resetInlineZoom()">🔍 1x (✕)</button>
       </div>
       <div class="reader-bottombar">
         <button class="page-nav-btn" id="prevPageBtn" onclick="flipPage(-1)">‹</button>
@@ -215,6 +228,7 @@ body.dark-mode .install-note { color: #ccc; }
   <div class="modal-content">
     <div class="modal-header"><h3>সেটিংস</h3><button class="close-btn" onclick="closeModal('settingsModal')">&times;</button></div>
     <div class="setting-item"><span>ডার্ক মোড</span><input type="checkbox" onchange="document.body.classList.toggle('dark-mode')"></div>
+    <div class="setting-item"><span>পেজ ফ্লিপ সাউন্ড</span><input type="checkbox" id="soundSettingCheckbox" checked onchange="setSoundEnabled(this.checked)"></div>
     <div class="setting-item"><span>অফলাইন স্ট্যাটাস</span><span>রেডি ✅</span></div>
     <button class="install-btn" id="installBtn" onclick="handleInstallClick()">📲 অ্যাপ ইনস্টল করুন</button>
     <div class="install-note" id="installNote">
@@ -239,13 +253,107 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "4";
-const CACHE_NAME = "salma-hsc-v7";
+const ASSET_VERSION = "6";
+const CACHE_NAME = "salma-hsc-v9";
 const DEFAULT_PAGES = 6;
 
+// ================= সাউন্ড (অফলাইন Web Audio API) =================
+let soundEnabled = true;
+let audioCtx = null;
+try {
+  const s = localStorage.getItem("salma_sound");
+  if (s === "0") soundEnabled = false;
+} catch (e) {}
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function setSoundEnabled(val) {
+  soundEnabled = !!val;
+  try { localStorage.setItem("salma_sound", soundEnabled ? "1" : "0"); } catch (e) {}
+  const cb = document.getElementById("soundSettingCheckbox");
+  if (cb) cb.checked = soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  if (btn) btn.textContent = soundEnabled ? "🔊" : "🔇";
+}
+function toggleSoundQuick() {
+  setSoundEnabled(!soundEnabled);
+  if (soundEnabled) playPageTurnSound(1);
+}
+function playPageTurnSound(dir = 1) {
+  if (!soundEnabled) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const duration = 0.26;
+    const sampleRate = audioCtx.sampleRate;
+    const bufferSize = Math.floor(sampleRate * duration);
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    // নরম পেপার ফ্লিপ নয়েজ
+    let last = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.035 * white) / 1.035;
+      // envelope: দ্রুত ওঠা, ধীরে নামা
+      const t = i / bufferSize;
+      const env = Math.sin(Math.PI * Math.pow(t, 0.55));
+      data[i] = last * 3.2 * env;
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = "bandpass";
+    bandpass.Q.value = 1.1;
+    // ফ্রিকোয়েন্সি সুইপ (পাতা ওল্টানোর অনুভূতি)
+    const baseFreq = dir >= 0 ? 900 : 1050;
+    bandpass.frequency.setValueAtTime(baseFreq, now);
+    bandpass.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, now + 0.11);
+    bandpass.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, now + duration);
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    src.connect(bandpass);
+    bandpass.connect(gain);
+    gain.connect(audioCtx.destination);
+    src.start(now);
+    src.stop(now + duration);
+
+    // পাতাটা বসার হালকা "ট্যাপ" শব্দ
+    const thudOsc = audioCtx.createOscillator();
+    const thudGain = audioCtx.createGain();
+    thudOsc.type = "sine";
+    thudOsc.frequency.setValueAtTime(165, now + 0.17);
+    thudOsc.frequency.exponentialRampToValueAtTime(75, now + 0.26);
+    thudGain.gain.setValueAtTime(0.0001, now + 0.17);
+    thudGain.gain.exponentialRampToValueAtTime(0.07, now + 0.19);
+    thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.27);
+    thudOsc.connect(thudGain);
+    thudGain.connect(audioCtx.destination);
+    thudOsc.start(now + 0.17);
+    thudOsc.stop(now + 0.28);
+  } catch (err) {
+    console.warn("Sound error:", err);
+  }
+}
+// প্রথম টাচেই অডিও আনলক
+document.addEventListener("touchstart", () => ensureAudio(), { once: true, passive: true });
+document.addEventListener("click", () => ensureAudio(), { once: true, passive: true });
+
+// ================= ডাটা =================
 const compulsorySubjects = [
-  { id: "bangla_grammar", name: "বাংলা ব্যাকরণ", icon: "অ" },
-  { id: "bangla_lit", name: "বাংলা সাহিত্য", icon: "অ" },
+  { id: "bangla_1st", name: "বাংলা ১ম পত্র", icon: "অ" },
+  { id: "bangla_2nd", name: "বাংলা ২য় পত্র", icon: "অ" },
   { id: "english_1st", name: "ইংরেজি (১ম পত্র)", icon: "En" },
   { id: "english_2nd", name: "ইংরেজি (২য় পত্র)", icon: "En" },
   { id: "ict", name: "তথ্য ও যোগাযোগ প্রযুক্তি", icon: "ICT" },
@@ -254,7 +362,7 @@ const compulsorySubjects = [
 const humanitiesSubjects = [
   { id: "civics", name: "পৌরনীতি ও সুশাসন", icon: "🏛️" },
   { id: "economics", name: "অর্থনীতি", icon: "📈" },
-  { id: "islam_history", name: "ইসলামের ইতিহাস", icon: "☪️" },
+  { id: "islam_history", name: "ইসলামের ইতিহাস ও সংস্কৃতি", icon: "☪️" },
   { id: "geography", name: "ভূগোল", icon: "🌍" },
   { id: "logic", name: "যুক্তিবিদ্যা", icon: "📖" },
   { id: "sociology", name: "সমাজবিজ্ঞান", icon: "🌐" },
@@ -276,25 +384,25 @@ function mkList(prefix, folderBase, names, defaultPages = DEFAULT_PAGES, theme =
   }));
 }
 
-// ===== বাংলা ব্যাকরণ =====
-const banglaGrammarList = [
-  { id: "bg_1", name: "বাংলা উচ্চারণের নিয়ম", pages: 12, folder: "./pages/bangla-grammar/1/" },
-  { id: "bg_2", name: "বাংলা বানানের নিয়ম", pages: 8, folder: "./pages/bangla-grammar/2/", rect: true },
-  { id: "bg_3", name: "বাংলা ভাষার ব্যাকরণিক শ্রেণি", pages: 6, folder: "./pages/bangla-grammar/3/" },
-  { id: "bg_4", name: "বাক্যতত্ত্ব", pages: 6, folder: "./pages/bangla-grammar/4/" },
-  { id: "bg_5", name: "বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ", pages: 5, folder: "./pages/bangla-grammar/5/" },
-  { id: "bg_6", name: "পারিভাষিক শব্দ", pages: 4, folder: "./pages/bangla-grammar/6/" },
-  { id: "bg_7", name: "উৎসর্গ, প্রত্যয় ও সমাস", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/7/" },
-  { id: "bg_8", name: "দিনলিপি/অভিজ্ঞতা/ভরণ/প্রতিবেদন", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/8/" },
-  { id: "bg_9", name: "বৈদ্যুতিন চিঠি/খুদে বার্তা", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/9/" },
-  { id: "bg_10", name: "পত্রলিখন", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/10/" },
-  { id: "bg_11", name: "আবেদনপত্র লিখন", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/11/" },
-  { id: "bg_12", name: "সারাংশ/ভাবসম্প্রসারণ", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/12/" },
-  { id: "bg_13", name: "খুদেগল্প রচনা/সংলাপ রচনা", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/13/" },
-  { id: "bg_14", name: "প্রবন্ধ রচনা", pages: DEFAULT_PAGES, folder: "./pages/bangla-grammar/14/" }
+const bangla1stList = [
+  { id: "b1_1", name: "বাংলা সহপাঠ", pages: DEFAULT_PAGES, folder: "./pages/bangla-1st/1/" },
+  { id: "b1_2", name: "বাংলা সাহিত্যপাঠ", pages: DEFAULT_PAGES, folder: "./pages/bangla-1st/2/" }
 ];
+const bangla2ndList = mkList("b2", "bangla-2nd", [
+  "প্রশ্ন-০১ বাংলা উচ্চারণের নিয়ম",
+  "প্রশ্ন-০২ বাংলা বানানের নিয়ম",
+  "প্রশ্ন-০৩ ব্যাকরণিক শব্দশ্রেণি",
+  "প্রশ্ন-০৪ উপসর্গ, প্রত্যয়, সমাস",
+  "প্রশ্ন-০৫ বাক্যতত্ত্ব",
+  "প্রশ্ন-০৬ বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ",
+  "প্রশ্ন-০৭ পারিভাষিক শব্দ, অনুবাদ",
+  "প্রশ্ন-০৮ দিনলিপি লিখন, অভিজ্ঞতা বর্ণন এবং ভাষণ, প্রতিবেদন",
+  "প্রশ্ন-০৯ বৈদ্যুতিন চিঠি, খুদে বার্তা এবং পত্রলিখন, আবেদনপত্র",
+  "প্রশ্ন-১০ সারাংশ, সারমর্ম, ভাব-সম্প্রসারণ",
+  "প্রশ্ন-১১ সংলাপ রচনা, খুদেগল্প রচনা",
+  "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
+], DEFAULT_PAGES);
 
-// ===== ICT =====
 const ictBoardList = mkList("ict_b", "ict/board", [
   "বিশ্ব ও বাংলাদেশ প্রেক্ষিত",
   "কমিউনিকেশন সিস্টেমস",
@@ -303,12 +411,13 @@ const ictBoardList = mkList("ict_b", "ict/board", [
   "প্রোগ্রামিং ভাষা",
   "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/ict/board-${i + 1}/` }));
-
 const ictOtherList = mkList("ict_o", "ict/other", [
   "অন্য বই (শীঘ্রই আসছে...)"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/ict/other-${i + 1}/` }));
 
-// ===== English First Paper =====
+const engTextbookList = [
+  { id: "eng_t_1", name: "English For Today by NCTB", pages: DEFAULT_PAGES, folder: "./pages/english-1st/textbook/" }
+];
 const engQNames = [
   "Model Question (1-5)", "Model Question (6-10)", "Model Question (11-15)",
   "Model Question (16-19)", "Model Question (20-24)", "Model Question (25-30)",
@@ -338,7 +447,28 @@ const engSList = engSolNames.map((name, i) => ({
   id: `eng_s_${i + 1}`, name, pages: DEFAULT_PAGES, folder: `./pages/english-1st/s${i + 1}/`
 }));
 
-// ===== ইসলামের ইতিহাস =====
+const eng2ndList = mkList("eng2", "english-2nd", [
+  "Unit 01 - Use of Article",
+  "Unit 02 - Prepositions",
+  "Unit 03 - Gap Filling with Clues",
+  "Unit 04 - Completing Sentences",
+  "Unit 05 - Use of Verbs",
+  "Unit 06 - Changing Sentences",
+  "Unit 07 - Narrative Style",
+  "Unit 08 - Pronoun Agreement",
+  "Unit 09 - Use Of Modifiers",
+  "Unit 10 - Use Of Sentence Connectors",
+  "Unit 11 - Use Of Synonym and Antonym",
+  "Unit 12 - Punctuation",
+  "Unit 01 - Formal Letter E-mail",
+  "Unit 02 - Report Writing (For newspapers)",
+  "Unit 03 - Paragraphs",
+  "Unit 04 - Free Writing",
+  "Supplement For Admission Test",
+  "Model Test & Solutions",
+  "HSC Board Questions & Solutions"
+], DEFAULT_PAGES);
+
 const islamHistP1 = mkList("ih1", "islam-history/p1", [
   "ভারতে মুসলিম শাসন প্রতিষ্ঠা",
   "দিল্লি সুলতানাত যুগ (১২০৬-১৫২৬খ্রি.)",
@@ -347,7 +477,6 @@ const islamHistP1 = mkList("ih1", "islam-history/p1", [
   "বাংলার ইতিহাস (পাকিস্তান আমল)",
   "স্বাধীন ও সার্বভৌম বাংলাদেশের অভ্যুদয়"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/islam-history/p1-${i + 1}/` }));
-
 const islamHistP2 = mkList("ih2", "islam-history/p2", [
   "প্রাক-ইসলামি আরব",
   "হযরত মুহাম্মদ (স.) (৫৭০-৬৩২ খ্রি.)",
@@ -358,12 +487,10 @@ const islamHistP2 = mkList("ih2", "islam-history/p2", [
   "উত্তর আফ্রিকায় ফাতেমি খিলাফত"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/islam-history/p2-${i + 1}/` }));
 
-// ===== ইসলাম শিক্ষা =====
 const islamEduP1 = mkList("ie1", "islam-edu/p1", [
   "আল-কুরআন", "আল-হাদিস", "আল ইজমা", "আল কিয়াস",
   "ফিকহশাস্ত্র", "মৌলিক ইবাদত", "তাসাউফ"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/islam-edu/p1-${i + 1}/` }));
-
 const islamEduP2 = mkList("ie2", "islam-edu/p2", [
   "ইসলাম শিক্ষা ও সংস্কৃতি",
   "ইসলাম ও ব্যক্তিজীবন",
@@ -374,7 +501,6 @@ const islamEduP2 = mkList("ie2", "islam-edu/p2", [
   "ইসলামের আন্তর্জাতিক ব্যবস্থা"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/islam-edu/p2-${i + 1}/` }));
 
-// ===== সমাজকর্ম =====
 const socialWorkP1 = mkList("sw1", "social-work/p1", [
   "বাংলাদেশে মৌলিক মানবিক চাহিদা",
   "সমাজকর্মের শাখা",
@@ -386,7 +512,6 @@ const socialWorkP1 = mkList("sw1", "social-work/p1", [
   "বাংলাদেশে আন্তর্জাতিক সমাজ উন্নয়ন কার্যক্রম",
   "সমাজকর্ম শিক্ষায় মাঠকর্ম ও অনুশীলন"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/social-work/p1-${i + 1}/` }));
-
 const socialWorkP2 = [
   { id: "sw2_1", name: "প্রকৃতি ও পরিধি", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-1/", theme: "green" },
   { id: "sw2_2", name: "সমাজকর্ম পেশার ঐতিহাসিক প্রেক্ষাপট", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-2/", theme: "green" },
@@ -400,7 +525,6 @@ const socialWorkP2 = [
   { id: "sw2_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-10/", theme: "green" }
 ];
 
-// ===== অর্থনীতি =====
 const econP1 = mkList("ec1", "economics/p1", [
   "বাংলাদেশের অর্থনীতি পরিচয়",
   "বাংলাদেশের কৃষি",
@@ -413,7 +537,6 @@ const econP1 = mkList("ec1", "economics/p1", [
   "সরকারি অর্থব্যবস্থা",
   "উন্নয়ন পরিকল্পনা"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/economics/p1-${i + 1}/` }));
-
 const econP2 = mkList("ec2", "economics/p2", [
   "মৌলিক অর্থনৈতিক সমস্যা",
   "ভোক্তা ও উৎপাদকের আচরণ",
@@ -427,7 +550,6 @@ const econP2 = mkList("ec2", "economics/p2", [
   "মুদ্রা ও ব্যাংক"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/economics/p2-${i + 1}/` }));
 
-// ===== পৌরনীতি ও সুশাসন =====
 const civicsP1 = mkList("cv1", "civics/p1", [
   "পৌরনীতি ও সুশাসন পরিচিতি",
   "সুশাসন",
@@ -438,9 +560,8 @@ const civicsP1 = mkList("cv1", "civics/p1", [
   "সরকার কাঠামো ও সরকারের অঙ্গসমূহ",
   "জনমত ও রাজনৈতিক সংস্কৃতি",
   "জনসেবা ও আমলাতন্ত্র",
-  "দেশ প্রেম ও জাতীয়তা"
+  "দেশপ্রেম ও জাতীয়তা"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/civics/p1-${i + 1}/` }));
-
 const civicsP2 = mkList("cv2", "civics/p2", [
   "ব্রিটিশ ভারতে প্রতিনিধিত্বশীল",
   "পাকিস্তান থেকে বাংলাদেশ",
@@ -450,11 +571,26 @@ const civicsP2 = mkList("cv2", "civics/p2", [
   "স্থানীয় শাসন",
   "সাংবিধানিক প্রতিষ্ঠান",
   "বাংলাদেশের নির্বাচন ব্যবস্থা",
-  "কভার করা অধ্যায় ৯ (নাম জানাবেন)",
+  "বাংলাদেশের বৈদেশিক নীতি",
   "নাগরিক সমস্যা ও আমাদের করণীয়"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/civics/p2-${i + 1}/` }));
 
-// ===== কৃষি শিক্ষা (নতুন) =====
+const geoP1 = mkList("ge1", "geography/p1", [
+  "প্রাকৃতিক ভূগোল",
+  "পৃথিবীর গঠন",
+  "ভূমিরূপ পরিবর্তন",
+  "বায়ুমণ্ডল ও বায়ু দূষণ",
+  "জলবায়ুর উপাদান ও নিয়ামক",
+  "জলবায়ু অঞ্চল ও জলবায়ু পরিবর্তন",
+  "বারিমণ্ডল",
+  "সমুদ্রস্রোত ও জোয়ার ভাটা",
+  "জীবমণ্ডল",
+  "মানচিত্র ও স্কেল"
+], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/geography/p1-${i + 1}/` }));
+const geoP2 = mkList("ge2", "geography/p2", [
+  "দ্বিতীয় পত্র (শীঘ্রই আসছে...)"
+], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/geography/p2-${i + 1}/` }));
+
 const agriP1 = mkList("ag1", "agriculture/p1", [
   "বাংলাদেশের কৃষি",
   "ভূমি সম্পর্কিত কৃষি প্রযুক্তি",
@@ -463,7 +599,6 @@ const agriP1 = mkList("ag1", "agriculture/p1", [
   "মাঠ ও উদ্যান ফসল উৎপাদন",
   "ফল ও শাকসবজি প্রক্রিয়াজাতকরণ"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/agriculture/p1-${i + 1}/` }));
-
 const agriP2 = mkList("ag2", "agriculture/p2", [
   "মাত্স্য চাষ",
   "পোল্ট্রি পালন",
@@ -472,7 +607,6 @@ const agriP2 = mkList("ag2", "agriculture/p2", [
   "কৃষি অর্থনীতি ও সমবায়"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/agriculture/p2-${i + 1}/` }));
 
-// ===== গার্হস্থ্য বিজ্ঞান (নতুন) =====
 const homeSciP1 = mkList("hs1", "home-science/p1", [
   "বাংলাদেশের বর্তমান পরিবার কাঠামো",
   "প্রজননতন্ত্র, মাতৃগর্ভে শিশুর বৃদ্ধি",
@@ -490,7 +624,6 @@ const homeSciP1 = mkList("hs1", "home-science/p1", [
   "খাদ্য সংরক্ষণ ও রন্ধন",
   "জনস্বাস্থ্য সমস্যা"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/home-science/p1-${i + 1}/` }));
-
 const homeSciP2 = mkList("hs2", "home-science/p2", [
   "গৃহ ব্যবস্থাপনা ও গৃহায়ণ",
   "গৃহ ব্যবস্থাপনার ধাপ",
@@ -510,7 +643,6 @@ const homeSciP2 = mkList("hs2", "home-science/p2", [
   "বস্ত্রের দাগ অপসারণ ও সংস্কার"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/home-science/p2-${i + 1}/` }));
 
-// ===== মনোবিজ্ঞান (নতুন) =====
 const psychP1 = mkList("ps1", "psychology/p1", [
   "মনোবিজ্ঞান পরিচিতি",
   "আচরণ ও আচরণের বিকাশ",
@@ -521,7 +653,6 @@ const psychP1 = mkList("ps1", "psychology/p1", [
   "বয়ঃসন্ধিকাল ও মানসিক স্বাস্থ্য",
   "পরিসংখ্যান পরিচিতি"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/psychology/p1-${i + 1}/` }));
-
 const psychP2 = mkList("ps2", "psychology/p2", [
   "বুদ্ধি",
   "ব্যক্তিত্ব",
@@ -533,7 +664,6 @@ const psychP2 = mkList("ps2", "psychology/p2", [
   "পরিসংখ্যান"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/psychology/p2-${i + 1}/` }));
 
-// ===== ইতিহাস (নতুন) =====
 const historyP1 = mkList("hi1", "history/p1", [
   "ইংরেজ আধিপত্য প্রতিষ্ঠা",
   "কোম্পানি আমল",
@@ -544,7 +674,6 @@ const historyP1 = mkList("hi1", "history/p1", [
   "মুক্তিযুদ্ধে বাংলাদেশ সরকারের কার্যক্রম",
   "মুক্তিযুদ্ধে প্রবাসী বাঙালি ও বন্ধুরাষ্ট্র"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/history/p1-${i + 1}/` }));
-
 const historyP2 = mkList("hi2", "history/p2", [
   "শিল্প বিপ্লব",
   "ফরাসি বিপ্লব",
@@ -557,7 +686,6 @@ const historyP2 = mkList("hi2", "history/p2", [
   "বর্ণবাদবিরোধী আন্দোলন"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/history/p2-${i + 1}/` }));
 
-// ===== যুক্তিবিদ্যা (নতুন) =====
 const logicP1 = mkList("lg1", "logic/p1", [
   "যুক্তিবিদ্যা পরিচিতি",
   "যুক্তিবিদ্যার প্রায়োগিক দিক",
@@ -568,7 +696,6 @@ const logicP1 = mkList("lg1", "logic/p1", [
   "আরোহ অনুমান ও আরোহ",
   "প্রতীকী যুক্তিবিদ্যা"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/logic/p1-${i + 1}/` }));
-
 const logicP2 = mkList("lg2", "logic/p2", [
   "যৌক্তিক সংজ্ঞা",
   "যৌক্তিক বিভাগ",
@@ -580,21 +707,18 @@ const logicP2 = mkList("lg2", "logic/p2", [
   "সম্ভাবনা"
 ], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/logic/p2-${i + 1}/` }));
 
-// ===== সব বইয়ের ডাটা =====
 const chaptersData = {
-  bangla_grammar: { subtitle: "২০২৬ সালের নতুন বই", tabs: null, lists: [banglaGrammarList] },
-  bangla_lit: { subtitle: "২০২৬ সালের নতুন বই", tabs: null, lists: [[
-    { id: "bl_1", name: "গদ্য অংশ", pages: 10, folder: "./pages/bangla-lit/1/" },
-    { id: "bl_2", name: "কবিতা অংশ", pages: 10, folder: "./pages/bangla-lit/2/" },
-    { id: "bl_3", name: "উপন্যাস ও নাটক", pages: 6, folder: "./pages/bangla-lit/3/" }
-  ]] },
+  bangla_1st: { subtitle: "২০২৬ সালের নতুন বই", tabs: null, lists: [bangla1stList] },
+  bangla_2nd: { subtitle: "২০২৬ সালের নতুন বই", tabs: null, lists: [bangla2ndList] },
   ict: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["বোর্ড বই", "অন্য বই"], lists: [ictBoardList, ictOtherList] },
-  english_1st: { subtitle: "2026 New Books", tabs: ["Question", "Solution"], lists: [engQList, engSList] },
+  english_1st: { subtitle: "2026 New Books", tabs: ["Textbook", "Question", "Solution"], lists: [engTextbookList, engQList, engSList] },
+  english_2nd: { subtitle: "2026 New Books", tabs: null, lists: [eng2ndList] },
   islam_edu: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [islamEduP1, islamEduP2] },
   islam_history: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [islamHistP1, islamHistP2] },
   social_work: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [socialWorkP1, socialWorkP2] },
   economics: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [econP1, econP2] },
   civics: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [civicsP1, civicsP2] },
+  geography: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [geoP1, geoP2] },
   agriculture: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [agriP1, agriP2] },
   home_science: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [homeSciP1, homeSciP2] },
   psychology: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [psychP1, psychP2] },
@@ -683,11 +807,12 @@ function backToBookList() {
   document.getElementById('bookListView').classList.remove('hidden');
 }
 function backToChapters() {
+  resetInlineZoom();
   document.getElementById('readerView').classList.remove('active');
   document.getElementById('chapterView').classList.add('active');
 }
 
-// ============ অফলাইন অটো-ক্যাশ ============
+// ================= অফলাইন অটো-ক্যাশ =================
 async function prefetchTopic(folder, pages) {
   if (!('caches' in window)) return;
   const cache = await caches.open(CACHE_NAME);
@@ -713,6 +838,154 @@ async function prefetchTopic(folder, pages) {
   }
 }
 
+// ================= Smart Auto-Crop (সাদা মার্জিন বাদ দিয়ে ছবি বড় করা) =================
+const cropCache = {}; // url -> {x,y,w,h} normalized
+const cropProcessing = new Set();
+
+function getAutoCropRect(img) {
+  const url = img.getAttribute("src");
+  if (cropCache[url]) return cropCache[url];
+  try {
+    const natW = img.naturalWidth, natH = img.naturalHeight;
+    if (!natW || !natH) return null;
+    const sw = 160;
+    const sh = Math.max(1, Math.round(sw * natH / natW));
+    const canvas = document.createElement("canvas");
+    canvas.width = sw; canvas.height = sh;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, sw, sh);
+    const imgData = ctx.getImageData(0, 0, sw, sh).data;
+    const threshold = 238;
+    let left = sw, right = 0, top = sh, bottom = 0;
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        const idx = (y * sw + x) * 4;
+        const r = imgData[idx], g = imgData[idx+1], b = imgData[idx+2], a = imgData[idx+3];
+        if (a > 20 && (r < threshold || g < threshold || b < threshold)) {
+          if (x < left) left = x;
+          if (x > right) right = x;
+          if (y < top) top = y;
+          if (y > bottom) bottom = y;
+        }
+      }
+    }
+    if (right <= left || bottom <= top) return null;
+    const padX = Math.max(1, Math.round((right - left) * 0.015));
+    const padY = Math.max(1, Math.round((bottom - top) * 0.015));
+    left = Math.max(0, left - padX);
+    right = Math.min(sw - 1, right + padX);
+    top = Math.max(0, top - padY);
+    bottom = Math.min(sh - 1, bottom + padY);
+    const rect = {
+      x: left / sw,
+      y: top / sh,
+      w: (right - left + 1) / sw,
+      h: (bottom - top + 1) / sh
+    };
+    // খুব ছোট পরিবর্তন হলে বাদ দিই যাতে পুরো পেজ কেটে না যায়
+    if (rect.w < 0.3 || rect.h < 0.3) return null;
+    cropCache[url] = rect;
+    return rect;
+  } catch (e) {
+    return null;
+  }
+}
+
+function layoutCroppedImage(img) {
+  if (!img || !img.parentElement) return;
+  const sheet = img.parentElement;
+  const sw = sheet.clientWidth || window.innerWidth;
+  const sh = sheet.clientHeight || window.innerHeight;
+  const natW = img.naturalWidth, natH = img.naturalHeight;
+  if (!natW || !natH) return;
+  const rect = getAutoCropRect(img);
+  if (!rect) {
+    img.style.position = "";
+    img.style.left = "";
+    img.style.top = "";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.maxWidth = "100%";
+    img.style.maxHeight = "100%";
+    img.style.objectFit = "contain";
+    img.style.transform = inlineZoomScale !== 1 ? `translate(${inlinePanX}px, ${inlinePanY}px) scale(${inlineZoomScale})` : "none";
+    return;
+  }
+  const bx = rect.x * natW;
+  const by = rect.y * natH;
+  const bw = rect.w * natW;
+  const bh = rect.h * natH;
+  const sheetAspect = sw / sh;
+  const cropAspect = bw / bh;
+  const scale = cropAspect > sheetAspect ? (sw / bw) : (sh / bh);
+  const imgW = natW * scale;
+  const imgH = natH * scale;
+  const cropCenterX = (bx + bw / 2) * scale;
+  const cropCenterY = (by + bh / 2) * scale;
+  const left = sw / 2 - cropCenterX;
+  const top = sh / 2 - cropCenterY;
+  img.style.position = "absolute";
+  img.style.width = imgW + "px";
+  img.style.height = imgH + "px";
+  img.style.maxWidth = "none";
+  img.style.maxHeight = "none";
+  img.style.objectFit = "fill";
+  img.style.left = left + "px";
+  img.style.top = top + "px";
+  img.style.transform = inlineZoomScale !== 1 ? `translate(${inlinePanX}px, ${inlinePanY}px) scale(${inlineZoomScale})` : "none";
+}
+
+function onPageImgLoad(img) {
+  img.style.display = "block";
+  const ph = document.getElementById(img.dataset.phId);
+  if (ph) ph.style.display = "none";
+  layoutCroppedImage(img);
+}
+function onPageImgError(img) {
+  img.style.display = "none";
+  const ph = document.getElementById(img.dataset.phId);
+  if (ph) {
+    ph.style.display = "flex";
+    ph.innerHTML = `<h4>পৃষ্ঠা ${img.dataset.pageNum} / ${currentTopic.pages}</h4><p>ছবি এখনো যোগ করা হয়নি</p>`;
+  }
+}
+
+// ================= Inline Zoom (পেজের ওপর সরাসরি Pinch / Double-tap) =================
+let inlineZoomScale = 1;
+let inlinePanX = 0, inlinePanY = 0;
+let inlinePinchStartDist = 0, inlinePinchStartScale = 1;
+let inlinePanStartX = 0, inlinePanStartY = 0;
+let isInlinePanning = false;
+let isInlinePinching = false;
+let lastStageTapTime = 0;
+
+function applyInlineTransform() {
+  const img = document.querySelector("#underSheet img");
+  if (!img) return;
+  if (inlineZoomScale <= 1.01) {
+    img.style.transform = "none";
+    document.getElementById("inlineZoomPill").style.display = "none";
+  } else {
+    img.style.transform = `translate(${inlinePanX}px, ${inlinePanY}px) scale(${inlineZoomScale})`;
+    const pill = document.getElementById("inlineZoomPill");
+    pill.style.display = "inline-block";
+    pill.textContent = `🔍 ${inlineZoomScale.toFixed(1)}x (✕)`;
+  }
+}
+function clampInlinePan() {
+  const stageRect = stage.getBoundingClientRect();
+  const maxX = Math.max(0, (inlineZoomScale - 1) * stageRect.width / 2);
+  const maxY = Math.max(0, (inlineZoomScale - 1) * stageRect.height / 2);
+  inlinePanX = Math.min(maxX, Math.max(-maxX, inlinePanX));
+  inlinePanY = Math.min(maxY, Math.max(-maxY, inlinePanY));
+}
+function resetInlineZoom() {
+  inlineZoomScale = 1;
+  inlinePanX = 0; inlinePanY = 0;
+  applyInlineTransform();
+}
+
+// ================= প্রি-লোড =================
 const preloadedUrls = new Set();
 function preloadImage(url) {
   if (preloadedUrls.has(url)) return;
@@ -731,6 +1004,7 @@ function openReader(id, name, pages, folder) {
   currentTopic = { id, name, pages, folder };
   currentPageIndex = 0;
   preloadedUrls.clear();
+  resetInlineZoom();
   document.getElementById('chapterView').classList.remove('active');
   document.getElementById('readerView').classList.add('active');
   document.getElementById('readerTitle').innerText = name;
@@ -741,19 +1015,21 @@ function openReader(id, name, pages, folder) {
 
 function makePageElement(pageNumber) {
   const imgSrc = imgUrlFor(currentTopic.folder, pageNumber);
+  const phId = "ph_" + pageNumber + "_" + Math.random().toString(36).slice(2, 6);
   return `
-    <div class="page-placeholder" id="ph_${pageNumber}">
+    <div class="page-placeholder" id="${phId}">
       <div class="spinner"></div>
       <h4>পৃষ্ঠা ${pageNumber} / ${currentTopic.pages}</h4>
       <p>লোড হচ্ছে...</p>
     </div>
-    <img src="${imgSrc}" alt="পৃষ্ঠা ${pageNumber}" style="display:none;"
-      onload="this.style.display='block'; var p=document.getElementById('ph_${pageNumber}'); if(p) p.style.display='none';"
-      onerror="this.style.display='none'; var p=document.getElementById('ph_${pageNumber}'); if(p){ p.innerHTML='<h4>পৃষ্ঠা ${pageNumber} / ${currentTopic.pages}</h4><p>ছবি এখনো যোগ করা হয়নি</p>'; }">
+    <img src="${imgSrc}" alt="পৃষ্ঠা ${pageNumber}" data-ph-id="${phId}" data-page-num="${pageNumber}" style="display:none;"
+      onload="onPageImgLoad(this)"
+      onerror="onPageImgError(this)">
   `;
 }
 
 function renderBookSpread(pageIdx) {
+  resetInlineZoom();
   const holder = document.getElementById('bookHolder');
   const pageNum = pageIdx + 1;
   const total = currentTopic.pages;
@@ -771,6 +1047,8 @@ function flipPage(step) {
   if (isFlipping) return;
   const nextIdx = currentPageIndex + step;
   if (nextIdx < 0 || nextIdx >= currentTopic.pages) return;
+  playPageTurnSound(step);
+  resetInlineZoom();
   isFlipping = true;
   const dir = step > 0 ? 1 : -1;
   const prevNum = currentPageIndex + 1;
@@ -779,7 +1057,7 @@ function flipPage(step) {
   if (dir > 0) {
     holder.innerHTML = `
       <div class="page-sheet" id="underSheet">${makePageElement(newNum)}</div>
-      <div class="page-sheet" id="flipSheet" style="z-index:5;">
+      <div class="page-sheet" id="flipSheet" style="z-index:5; box-shadow: -6px 0 18px rgba(0,0,0,0.3);">
         ${makePageElement(prevNum)}
         <div class="flip-shadow" id="flipSh"></div>
       </div>`;
@@ -803,7 +1081,7 @@ function flipPage(step) {
     requestAnimationFrame(() => {
       sheet.style.transition = 'transform 0.55s cubic-bezier(0.645, 0.045, 0.355, 1), box-shadow 0.55s';
       sheet.style.transform = 'rotateY(0deg)';
-      sheet.style.boxShadow = '4px 4px 16px rgba(0,0,0,0.2)';
+      sheet.style.boxShadow = 'none';
       if (sh) sh.style.opacity = '0';
     });
   }
@@ -821,14 +1099,38 @@ function flipPage(step) {
 function jumpToPage(idx) {
   if (idx === currentPageIndex) return;
   const diff = idx - currentPageIndex;
-  if (Math.abs(diff) === 1) flipPage(diff);
-  else { currentPageIndex = idx; renderBookSpread(currentPageIndex); }
+  playPageTurnSound(diff > 0 ? 1 : -1);
+  if (Math.abs(diff) === 1) {
+    flipPage(diff);
+  } else {
+    resetInlineZoom();
+    currentPageIndex = idx;
+    renderBookSpread(currentPageIndex);
+  }
 }
 
-// ============ SWIPE ============
+// ================= SWIPE + Inline Pinch Zoom =================
 const stage = document.getElementById('readerStage');
 let touchStartX = 0, touchStartY = 0, isDragging = false, isHorizontalSwipe = null, liveSheet = null;
+
 stage.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    // দুই আঙুল -> ইনলাইন জুম শুরু
+    isDragging = false;
+    isInlinePinching = true;
+    inlinePinchStartDist = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    inlinePinchStartScale = inlineZoomScale;
+    return;
+  }
+  if (e.touches.length === 1 && inlineZoomScale > 1.05) {
+    isInlinePanning = true;
+    inlinePanStartX = e.touches[0].clientX - inlinePanX;
+    inlinePanStartY = e.touches[0].clientY - inlinePanY;
+    return;
+  }
   if (isFlipping || e.touches.length !== 1) return;
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
@@ -836,7 +1138,30 @@ stage.addEventListener('touchstart', (e) => {
   isHorizontalSwipe = null;
   liveSheet = null;
 }, { passive: true });
+
 stage.addEventListener('touchmove', (e) => {
+  if (isInlinePinching && e.touches.length === 2) {
+    const d = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    if (inlinePinchStartDist > 0) {
+      inlineZoomScale = Math.min(5, Math.max(1, inlinePinchStartScale * (d / inlinePinchStartDist)));
+      if (inlineZoomScale <= 1.01) { inlinePanX = 0; inlinePanY = 0; }
+      clampInlinePan();
+      applyInlineTransform();
+    }
+    e.preventDefault();
+    return;
+  }
+  if (isInlinePanning && e.touches.length === 1) {
+    inlinePanX = e.touches[0].clientX - inlinePanStartX;
+    inlinePanY = e.touches[0].clientY - inlinePanStartY;
+    clampInlinePan();
+    applyInlineTransform();
+    e.preventDefault();
+    return;
+  }
   if (!isDragging || isFlipping) return;
   const dx = e.touches[0].clientX - touchStartX;
   const dy = e.touches[0].clientY - touchStartY;
@@ -850,7 +1175,7 @@ stage.addEventListener('touchmove', (e) => {
     if (!liveSheet) {
       holder.innerHTML = `
         <div class="page-sheet">${makePageElement(currentPageIndex + 2)}</div>
-        <div class="page-sheet" id="dragSheet" style="z-index:5;">
+        <div class="page-sheet" id="dragSheet" style="z-index:5; box-shadow: -6px 0 18px rgba(0,0,0,0.3);">
           ${makePageElement(currentPageIndex + 1)}
           <div class="flip-shadow" id="dragSh"></div>
         </div>`;
@@ -864,7 +1189,7 @@ stage.addEventListener('touchmove', (e) => {
     if (!liveSheet) {
       holder.innerHTML = `
         <div class="page-sheet">${makePageElement(currentPageIndex + 1)}</div>
-        <div class="page-sheet" id="dragSheet" style="z-index:5;">
+        <div class="page-sheet" id="dragSheet" style="z-index:5; box-shadow: -6px 0 18px rgba(0,0,0,0.3);">
           ${makePageElement(currentPageIndex)}
           <div class="flip-shadow" id="dragSh"></div>
         </div>`;
@@ -875,15 +1200,49 @@ stage.addEventListener('touchmove', (e) => {
     const sh = document.getElementById('dragSh');
     if (sh) sh.style.opacity = 1 - progress;
   }
-}, { passive: true });
+}, { passive: false });
+
 stage.addEventListener('touchend', (e) => {
+  if (isInlinePinching) {
+    if (e.touches.length < 2) {
+      isInlinePinching = false;
+      if (inlineZoomScale <= 1.02) resetInlineZoom();
+      else applyInlineTransform();
+    }
+    return;
+  }
+  if (isInlinePanning) {
+    if (e.touches.length === 0) isInlinePanning = false;
+    return;
+  }
   if (!isDragging) return;
   isDragging = false;
   const dx = (e.changedTouches ? e.changedTouches[0].clientX : touchStartX) - touchStartX;
+  const dy = (e.changedTouches ? e.changedTouches[0].clientY : touchStartY) - touchStartY;
   const threshold = Math.min(75, window.innerWidth * 0.22);
+
+  // ডাবল-ট্যাপে জুম টগল (যদি ছোট মুভ হয়)
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+    const now = Date.now();
+    if (now - lastStageTapTime < 300) {
+      if (inlineZoomScale > 1.05) {
+        resetInlineZoom();
+      } else {
+        inlineZoomScale = 2;
+        clampInlinePan();
+        applyInlineTransform();
+      }
+      lastStageTapTime = 0;
+    } else {
+      lastStageTapTime = now;
+    }
+    return;
+  }
+
   const goingNext = isHorizontalSwipe && dx < -threshold && currentPageIndex < currentTopic.pages - 1;
   const goingPrev = isHorizontalSwipe && dx > threshold && currentPageIndex > 0;
   if (goingNext || goingPrev) {
+    playPageTurnSound(goingNext ? 1 : -1);
     isFlipping = true;
     if (liveSheet) {
       liveSheet.style.transition = 'transform 0.28s cubic-bezier(0.645, 0.045, 0.355, 1)';
@@ -901,7 +1260,7 @@ stage.addEventListener('touchend', (e) => {
   isHorizontalSwipe = null;
 });
 
-// ============ ZOOM ============
+// ================= ZOOM (ফুলস্ক্রিন মোড) =================
 let zoomScale = 1, zoomPanX = 0, zoomPanY = 0;
 let pinchStartDist = 0, pinchStartScale = 1;
 let panStartX = 0, panStartY = 0, isPanning = false;
@@ -976,7 +1335,18 @@ zoomViewport.addEventListener('click', () => {
   lastTapTime = now;
 });
 
-// ============ PWA INSTALL ============
+// ================= Immersive Fullscreen =================
+function toggleImmersive() {
+  const rv = document.getElementById('readerView');
+  rv.classList.toggle('immersive');
+  setTimeout(() => {
+    document.querySelectorAll('#bookHolder img').forEach(img => {
+      if (img.style.display === 'block') layoutCroppedImage(img);
+    });
+  }, 60);
+}
+
+// ================= PWA INSTALL =================
 let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -995,7 +1365,7 @@ async function handleInstallClick() {
   }
 }
 
-// ============ অন্যান্য ============
+// ================= অন্যান্য =================
 document.getElementById('guideList').innerHTML = `<a href="#" class="subject-item"><span>বাংলা ব্যাকরণ গাইড</span><span class="open-badge">ওপেন</span></a>`;
 document.getElementById('boardList').innerHTML = `<a href="#" class="subject-item"><span>ঢাকা বোর্ড প্রশ্ন (২০২৫)</span><span class="open-badge">ওপেন</span></a>`;
 document.getElementById('syllabusList').innerHTML = `<a href="#" class="subject-item"><span>মানবিক সিলেবাস ২০২৬</span><span class="open-badge">ওপেন</span></a>`;
@@ -1011,10 +1381,20 @@ function calculateGPA() {
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
+// সাউন্ড সেটিং চেকবক্স সিঙ্ক
+document.getElementById("soundSettingCheckbox").checked = soundEnabled;
+document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+
+// রিসাইজে কারেন্ট পেজ রি-লেআউট
+window.addEventListener("resize", () => {
+  document.querySelectorAll('#bookHolder img').forEach(img => {
+    if (img.style.display === 'block') layoutCroppedImage(img);
+  });
+});
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' });
 }
 </script>
 </body>
 </html>
-
