@@ -1,4 +1,4 @@
-const CACHE_NAME = "salma-hsc-v9";
+const CACHE_NAME = "salma-hsc-v10";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
