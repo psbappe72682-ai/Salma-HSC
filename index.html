@@ -61,7 +61,6 @@ body.dark-mode .chapter-tab.active { background: var(--card-bg); color: #66bb6a;
 .topic-heading { text-align: center; font-weight: 700; color: var(--text-color); margin: 8px 0 14px 0; font-size: 16px; }
 .reader-view { display: none; flex-direction: column; height: 100%; background: var(--bg-color); }
 .reader-view.active { display: flex; }
-/* কম্প্যাক্ট টপবার (বাটনগুলো ছোট করা হয়েছে) */
 .reader-topbar { background-color: #1c4e73; color: white; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 5; }
 .reader-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .reader-top-left .back-btn { font-size: 20px; line-height: 1; padding: 2px 4px; }
@@ -252,11 +251,11 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "7";
-const CACHE_NAME = "salma-hsc-v10";
+const ASSET_VERSION = "8";
+const CACHE_NAME = "salma-hsc-v11";
 const DEFAULT_PAGES = 6;
 
-// ================= সাউন্ড: বাস্তব কাগজের পাতা ওল্টানোর সাউন্ড (Web Audio) =================
+// ================= সাউন্ড: বাস্তব কাগজের পাতা ওল্টানোর সাউন্ড =================
 let soundEnabled = true;
 let audioCtx = null;
 try {
@@ -283,8 +282,6 @@ function toggleSoundQuick() {
   setSoundEnabled(!soundEnabled);
   if (soundEnabled) playPageTurnSound(1);
 }
-
-// বাস্তব পেপার ফ্লিপ সাউন্ড: ৩টি লেয়ার (ক্রিস্প রাস্টল + ফ্লিপ সোয়াইশ + ল্যান্ডিং স্ন্যাপ)
 function playPageTurnSound(dir = 1) {
   if (!soundEnabled) return;
   ensureAudio();
@@ -293,8 +290,6 @@ function playPageTurnSound(dir = 1) {
     const ctx = audioCtx;
     const now = ctx.currentTime;
     const sr = ctx.sampleRate;
-
-    // ১ম লেয়ার: কাগজের রাস্টল (হাই-ফ্রিকোয়েন্সি ব্রাউন/হোয়াইট নয়েজ)
     const rustleDur = 0.30;
     const rustleLen = Math.floor(sr * rustleDur);
     const rustleBuf = ctx.createBuffer(1, rustleLen, sr);
@@ -302,23 +297,19 @@ function playPageTurnSound(dir = 1) {
     let b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < rustleLen; i++) {
       const white = Math.random() * 2 - 1;
-      // pink-ish filter for paper texture
       b0 = 0.99765 * b0 + white * 0.0990460;
       b1 = 0.96300 * b1 + white * 0.2965164;
       b2 = 0.57000 * b2 + white * 1.0526913;
       const pink = (b0 + b1 + b2 + white * 0.1848) * 0.12;
       const t = i / rustleLen;
-      // envelope: দ্রুত ওঠা, মাঝে ক্রিস্প, শেষে নরম
       const env = Math.pow(Math.sin(Math.PI * t), 0.7) * (1 - 0.4 * t);
       rData[i] = pink * env * 2.2;
     }
     const rSrc = ctx.createBufferSource();
     rSrc.buffer = rustleBuf;
-
     const hp = ctx.createBiquadFilter();
     hp.type = "highpass";
     hp.frequency.setValueAtTime(dir >= 0 ? 1100 : 1350, now);
-
     const bp = ctx.createBiquadFilter();
     bp.type = "bandpass";
     bp.Q.value = 0.7;
@@ -326,13 +317,11 @@ function playPageTurnSound(dir = 1) {
     bp.frequency.setValueAtTime(fStart, now);
     bp.frequency.exponentialRampToValueAtTime(fStart * 1.65, now + 0.12);
     bp.frequency.exponentialRampToValueAtTime(fStart * 0.9, now + rustleDur);
-
     const rGain = ctx.createGain();
     rGain.gain.setValueAtTime(0.0001, now);
     rGain.gain.exponentialRampToValueAtTime(0.16, now + 0.025);
     rGain.gain.exponentialRampToValueAtTime(0.09, now + 0.15);
     rGain.gain.exponentialRampToValueAtTime(0.0001, now + rustleDur);
-
     rSrc.connect(hp);
     hp.connect(bp);
     bp.connect(rGain);
@@ -340,7 +329,6 @@ function playPageTurnSound(dir = 1) {
     rSrc.start(now);
     rSrc.stop(now + rustleDur);
 
-    // ২য় লেয়ার: পাতার ধারালো ফ্লিক (ক্রিস্প স্ন্যাপ)
     const snapDur = 0.055;
     const snapLen = Math.floor(sr * snapDur);
     const snapBuf = ctx.createBuffer(1, snapLen, sr);
@@ -366,7 +354,6 @@ function playPageTurnSound(dir = 1) {
     sSrc.start(snapTime);
     sSrc.stop(snapTime + snapDur);
 
-    // ৩য় লেয়ার: পাতা বসার নরম থাপ (লো-ফ্রিকোয়েন্সি নয়েজ, সাইন ওয়েভ নয়)
     const settleDur = 0.08;
     const settleLen = Math.floor(sr * settleDur);
     const settleBuf = ctx.createBuffer(1, settleLen, sr);
@@ -391,7 +378,6 @@ function playPageTurnSound(dir = 1) {
     tGain.connect(ctx.destination);
     tSrc.start(thudTime);
     tSrc.stop(thudTime + settleDur);
-
   } catch (err) {
     console.warn("Sound error:", err);
   }
@@ -452,14 +438,16 @@ const bangla2ndList = mkList("b2", "bangla-2nd", [
   "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
 ], DEFAULT_PAGES);
 
-const ictBoardList = mkList("ict_b", "ict/board", [
-  "বিশ্ব ও বাংলাদেশ প্রেক্ষিত",
-  "কমিউনিকেশন সিস্টেমস",
-  "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস",
-  "ওয়েব ডিজাইন পরিচিতি",
-  "প্রোগ্রামিং ভাষা",
-  "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম"
-], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/ict/board-${i + 1}/` }));
+// ✅ ICT ১ম অধ্যায় = ৩৮ পেজ
+const ictBoardList = [
+  { id: "ict_b_1", name: "বিশ্ব ও বাংলাদেশ প্রেক্ষিত", pages: 38, folder: "./pages/ict/board-1/", theme: "green" },
+  { id: "ict_b_2", name: "কমিউনিকেশন সিস্টেমস", pages: DEFAULT_PAGES, folder: "./pages/ict/board-2/", theme: "green" },
+  { id: "ict_b_3", name: "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", pages: DEFAULT_PAGES, folder: "./pages/ict/board-3/", theme: "green" },
+  { id: "ict_b_4", name: "ওয়েব ডিজাইন পরিচিতি", pages: DEFAULT_PAGES, folder: "./pages/ict/board-4/", theme: "green" },
+  { id: "ict_b_5", name: "প্রোগ্রামিং ভাষা", pages: DEFAULT_PAGES, folder: "./pages/ict/board-5/", theme: "green" },
+  { id: "ict_b_6", name: "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", pages: DEFAULT_PAGES, folder: "./pages/ict/board-6/", theme: "green" }
+];
+
 const ictOtherList = mkList("ict_o", "ict/other", [
   "অন্য বই (শীঘ্রই আসছে...)"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/ict/other-${i + 1}/` }));
