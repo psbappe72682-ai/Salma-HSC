@@ -114,6 +114,26 @@ body.dark-mode .install-note { color: #ccc; }
 .zoom-toolbar button:active { background: rgba(255,255,255,0.3); }
 .zoom-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; position: relative; }
 .zoom-viewport img { max-width: 100%; max-height: 100%; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+/* ====== ল্যাপটপ / বড় স্ক্রিনের জন্য আলাদা রেসপন্সিভ ডিজাইন ====== */
+@media (min-width: 768px) {
+  .modal-content.full-height {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 0;
+  }
+  .reader-topbar { padding: 10px 20px; }
+  .reader-top-left h3 { font-size: 18px; max-width: 60vw; }
+  .reader-top-left p { font-size: 13px; }
+  .reader-icon-btn { width: 34px; height: 34px; font-size: 18px; }
+  .reader-bottombar { padding: 12px 22px; }
+  .page-pill { max-width: 340px; margin: 0 auto; }
+  .grid-container { max-width: 900px; }
+  .credit-card { max-width: 868px; }
+}
 </style>
 </head>
 <body>
@@ -251,11 +271,11 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "8";
-const CACHE_NAME = "salma-hsc-v11";
+const ASSET_VERSION = "9";
+const CACHE_NAME = "salma-hsc-v12";
 const DEFAULT_PAGES = 6;
 
-// ================= সাউন্ড: বাস্তব কাগজের পাতা ওল্টানোর সাউন্ড =================
+// ================= সাউন্ড =================
 let soundEnabled = true;
 let audioCtx = null;
 try {
@@ -438,7 +458,6 @@ const bangla2ndList = mkList("b2", "bangla-2nd", [
   "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
 ], DEFAULT_PAGES);
 
-// ✅ ICT ১ম অধ্যায় = ৩৮ পেজ
 const ictBoardList = [
   { id: "ict_b_1", name: "বিশ্ব ও বাংলাদেশ প্রেক্ষিত", pages: 38, folder: "./pages/ict/board-1/", theme: "green" },
   { id: "ict_b_2", name: "কমিউনিকেশন সিস্টেমস", pages: DEFAULT_PAGES, folder: "./pages/ict/board-2/", theme: "green" },
@@ -764,15 +783,86 @@ const chaptersData = {
 };
 
 let currentSubjectName = "";
-let currentTopic = { id: "", name: "", pages: 1, folder: "" };
+let currentTopic = { id: "", name: "", pages: 1, folder: "", files: null };
 let currentPageIndex = 0;
 let isFlipping = false;
 let currentTabs = [];
 let currentLists = [];
 let currentTabIndex = 0;
 
-function imgUrlFor(folder, pageNum) {
-  return `${folder}${pageNum}.jpg?v=${ASSET_VERSION}`;
+// ================= Auto Listing (GitHub API + localStorage ক্যাশ) =================
+const GH_OWNER = location.hostname.split('.')[0];
+const GH_REPO = location.pathname.split('/').filter(Boolean)[0] || "";
+const isGitHubPages = location.hostname.endsWith(".github.io");
+
+function folderToApiPath(folder) {
+  return folder.replace(/^\.\//, "").replace(/\/$/, "");
+}
+
+function getRepoBaseUrl() {
+  if (isGitHubPages && GH_REPO) return `./`;
+  return `./`;
+}
+
+function getCachedFileList(folder) {
+  try {
+    const raw = localStorage.getItem("salma_files_" + folder);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
+function saveCachedFileList(folder, files) {
+  try {
+    localStorage.setItem("salma_files_" + folder, JSON.stringify(files));
+  } catch (e) {}
+}
+
+async function fetchFileListFromGitHub(folder) {
+  if (!isGitHubPages || !GH_REPO) return null;
+  const apiPath = folderToApiPath(folder);
+  const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${apiPath}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data)) return null;
+    const imgs = data
+      .filter(item => item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
+      .map(item => item.name)
+      .sort((a, b) => {
+        const na = parseFloat(a.replace(/[^0-9.]/g, "")) || 0;
+        const nb = parseFloat(b.replace(/[^0-9.]/g, "")) || 0;
+        return na - nb;
+      });
+    if (imgs.length === 0) return null;
+    saveCachedFileList(folder, imgs);
+    return imgs;
+  } catch (e) {
+    return null;
+  }
+}
+
+// ================= ইমেজ URL বের করা (1.jpg এবং (1).jpg দুটোই সাপোর্ট) =================
+function imgCandidateUrls(folder, pageNum) {
+  const v = ASSET_VERSION;
+  const base = folder.endsWith("/") ? folder : folder + "/";
+  // আগে আগের মতো 1.jpg, না পেলে (1).jpg
+  return [
+    `${base}${pageNum}.jpg?v=${v}`,
+    `${base}(${pageNum}).jpg?v=${v}`,
+    `${base}${pageNum}.png?v=${v}`,
+    `${base}(${pageNum}).png?v=${v}`
+  ];
+}
+
+function resolvePageUrls(pageNum) {
+  const files = currentTopic.files;
+  const v = ASSET_VERSION;
+  const base = currentTopic.folder.endsWith("/") ? currentTopic.folder : currentTopic.folder + "/";
+  if (Array.isArray(files) && files[pageNum - 1]) {
+    return [`${base}${files[pageNum - 1]}?v=${v}`];
+  }
+  return imgCandidateUrls(currentTopic.folder, pageNum);
 }
 
 function renderCards(containerId, list) {
@@ -850,27 +940,41 @@ function backToChapters() {
 }
 
 // ================= অফলাইন অটো-ক্যাশ =================
-async function prefetchTopic(folder, pages) {
+async function prefetchTopic(folder, pages, filesOverride) {
   if (!('caches' in window)) return;
   const cache = await caches.open(CACHE_NAME);
   const indicator = document.getElementById('cacheIndicator');
   if (indicator) { indicator.textContent = '☁️ শুরু হচ্ছে...'; indicator.style.display = 'inline-block'; }
   let cached = 0;
-  for (let i = 1; i <= pages; i++) {
-    const relUrl = imgUrlFor(folder, i);
-    const absUrl = new URL(relUrl, window.location.href).href;
-    try {
-      const already = await cache.match(absUrl);
-      if (already) { cached++; }
-      else {
+  const files = filesOverride || currentTopic.files;
+  const total = files ? files.length : pages;
+  for (let i = 1; i <= total; i++) {
+    let candidates;
+    if (Array.isArray(files) && files[i - 1]) {
+      const base = folder.endsWith("/") ? folder : folder + "/";
+      candidates = [`${base}${files[i - 1]}?v=${ASSET_VERSION}`];
+    } else {
+      candidates = imgCandidateUrls(folder, i);
+    }
+    let done = false;
+    for (const relUrl of candidates) {
+      const absUrl = new URL(relUrl, window.location.href).href;
+      try {
+        const already = await cache.match(absUrl);
+        if (already) { cached++; done = true; break; }
         const res = await fetch(absUrl);
-        if (res && res.ok) { await cache.put(absUrl, res.clone()); cached++; }
-      }
-    } catch (e) { console.warn('Prefetch skip:', absUrl); }
-    if (indicator) indicator.textContent = `☁️ ${cached}/${pages}`;
+        if (res && res.ok) {
+          await cache.put(absUrl, res.clone());
+          cached++;
+          done = true;
+          break;
+        }
+      } catch (e) {}
+    }
+    if (indicator) indicator.textContent = `☁️ ${cached}/${total}`;
   }
   if (indicator) {
-    indicator.textContent = cached === pages ? '✓ অফলাইন রেডি' : `⚠️ ${cached}/${pages}`;
+    indicator.textContent = cached >= total ? '✓ অফলাইন রেডি' : `⚠️ ${cached}/${total}`;
     setTimeout(() => { indicator.style.display = 'none'; }, 2500);
   }
 }
@@ -975,7 +1079,16 @@ function onPageImgLoad(img) {
   if (ph) ph.style.display = "none";
   layoutCroppedImage(img);
 }
+
 function onPageImgError(img) {
+  // পরের candidate URL চেষ্টা করি
+  const cands = JSON.parse(img.dataset.candidates || "[]");
+  let nextIdx = parseInt(img.dataset.candIdx || "0", 10) + 1;
+  if (nextIdx < cands.length) {
+    img.dataset.candIdx = nextIdx;
+    img.src = cands[nextIdx];
+    return;
+  }
   img.style.display = "none";
   const ph = document.getElementById(img.dataset.phId);
   if (ph) {
@@ -1028,14 +1141,23 @@ function preloadImage(url) {
   img.src = url;
 }
 function preloadAdjacentPages(currentIdx) {
-  const { folder, pages } = currentTopic;
-  if (currentIdx + 1 < pages) preloadImage(imgUrlFor(folder, currentIdx + 2));
-  if (currentIdx - 1 >= 0) preloadImage(imgUrlFor(folder, currentIdx));
-  if (currentIdx + 2 < pages) preloadImage(imgUrlFor(folder, currentIdx + 3));
+  const total = currentTopic.pages;
+  if (currentIdx + 1 < total) {
+    const u = resolvePageUrls(currentIdx + 2)[0];
+    if (u) preloadImage(u);
+  }
+  if (currentIdx - 1 >= 0) {
+    const u = resolvePageUrls(currentIdx)[0];
+    if (u) preloadImage(u);
+  }
+  if (currentIdx + 2 < total) {
+    const u = resolvePageUrls(currentIdx + 3)[0];
+    if (u) preloadImage(u);
+  }
 }
 
-function openReader(id, name, pages, folder) {
-  currentTopic = { id, name, pages, folder };
+async function openReader(id, name, pages, folder) {
+  currentTopic = { id, name, pages, folder, files: null };
   currentPageIndex = 0;
   preloadedUrls.clear();
   resetInlineZoom();
@@ -1043,20 +1165,42 @@ function openReader(id, name, pages, folder) {
   document.getElementById('readerView').classList.add('active');
   document.getElementById('readerTitle').innerText = name;
   document.getElementById('readerSubtitle').innerText = `${currentSubjectName} • একাদশ-দ্বাদশ`;
+
+  // আগে ক্যাশ করা লিস্ট চেক করি
+  const cachedList = getCachedFileList(folder);
+  if (cachedList && cachedList.length > 0) {
+    currentTopic.files = cachedList;
+    currentTopic.pages = cachedList.length;
+  }
+
   renderBookSpread(currentPageIndex);
-  prefetchTopic(folder, pages);
+
+  // GitHub API থেকে অটো লিস্ট আনি (ইন্টারনেট থাকলে)
+  const apiList = await fetchFileListFromGitHub(folder);
+  if (apiList && apiList.length > 0) {
+    const changed = apiList.length !== currentTopic.pages || !currentTopic.files;
+    currentTopic.files = apiList;
+    currentTopic.pages = apiList.length;
+    if (changed) {
+      renderBookSpread(currentPageIndex);
+    }
+  }
+
+  prefetchTopic(folder, currentTopic.pages, currentTopic.files);
 }
 
 function makePageElement(pageNumber) {
-  const imgSrc = imgUrlFor(currentTopic.folder, pageNumber);
+  const candidates = resolvePageUrls(pageNumber);
+  const imgSrc = candidates[0];
   const phId = "ph_" + pageNumber + "_" + Math.random().toString(36).slice(2, 6);
+  const candStr = JSON.stringify(candidates).replace(/"/g, "&quot;");
   return `
     <div class="page-placeholder" id="${phId}">
       <div class="spinner"></div>
       <h4>পৃষ্ঠা ${pageNumber} / ${currentTopic.pages}</h4>
       <p>লোড হচ্ছে...</p>
     </div>
-    <img src="${imgSrc}" alt="পৃষ্ঠা ${pageNumber}" data-ph-id="${phId}" data-page-num="${pageNumber}" style="display:none;"
+    <img src="${imgSrc}" alt="পৃষ্ঠা ${pageNumber}" data-ph-id="${phId}" data-page-num="${pageNumber}" data-candidates="${candStr}" data-cand-idx="0" style="display:none;"
       onload="onPageImgLoad(this)"
       onerror="onPageImgError(this)">
   `;
@@ -1292,6 +1436,29 @@ stage.addEventListener('touchend', (e) => {
   isHorizontalSwipe = null;
 });
 
+// ================= ল্যাপটপে মাউস হুইল ও ডাবল-ক্লিক জুম =================
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if (e.deltaY < 0) {
+    inlineZoomScale = Math.min(5, inlineZoomScale * 1.15);
+  } else {
+    inlineZoomScale = Math.max(1, inlineZoomScale / 1.15);
+  }
+  if (inlineZoomScale <= 1.01) { inlinePanX = 0; inlinePanY = 0; }
+  clampInlinePan();
+  applyInlineTransform();
+}, { passive: false });
+
+stage.addEventListener('dblclick', (e) => {
+  if (inlineZoomScale > 1.05) {
+    resetInlineZoom();
+  } else {
+    inlineZoomScale = 2;
+    clampInlinePan();
+    applyInlineTransform();
+  }
+});
+
 // ================= ZOOM (ফুলস্ক্রিন মোড) =================
 let zoomScale = 1, zoomPanX = 0, zoomPanY = 0;
 let pinchStartDist = 0, pinchStartScale = 1;
@@ -1318,7 +1485,7 @@ function zoomBy(factor) {
 function resetZoom() { zoomScale = 1; zoomPanX = 0; zoomPanY = 0; applyZoomTransform(); }
 function openZoom() {
   const img = document.getElementById('zoomImg');
-  img.src = imgUrlFor(currentTopic.folder, currentPageIndex + 1);
+  img.src = resolvePageUrls(currentPageIndex + 1)[0];
   document.getElementById('zoomTitle').textContent = `পৃষ্ঠা ${currentPageIndex + 1} / ${currentTopic.pages}`;
   zoomScale = 1; zoomPanX = 0; zoomPanY = 0;
   applyZoomTransform();
