@@ -1,10 +1,9 @@
-json
 {
   "id": "./",
   "name": "Salma-HSC Book",
   "short_name": "Salma Book",
   "description": "HSC Humanities Books Reader - Offline",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -16,16 +15,6 @@ json
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./salma.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg"
-    },
-    {
-      "src": "./salma.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
     }
   ]
 }
