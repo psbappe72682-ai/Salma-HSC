@@ -270,8 +270,8 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "10";
-const CACHE_NAME = "salma-hsc-v13";
+const ASSET_VERSION = "11";
+const CACHE_NAME = "salma-hsc-v14";
 const DEFAULT_PAGES = 6;
 
 // ================= সাউন্ড =================
@@ -457,7 +457,6 @@ const bangla2ndList = mkList("b2", "bangla-2nd", [
   "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
 ], DEFAULT_PAGES);
 
-// ✅ ICT বোর্ড বই: পেজ সংখ্যা 38, 36, 40, 34, 50, 28
 const ictBoardList = [
   { id: "ict_b_1", name: "বিশ্ব ও বাংলাদেশ প্রেক্ষিত", pages: 38, folder: "./pages/ict/board-1/", theme: "green" },
   { id: "ict_b_2", name: "কমিউনিকেশন সিস্টেমস", pages: 36, folder: "./pages/ict/board-2/", theme: "green" },
@@ -581,7 +580,7 @@ const socialWorkP2 = [
   { id: "sw2_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-10/", theme: "green" }
 ];
 
-// ✅ অর্থনীতি ঠিক করা হয়েছে: ১ম পত্র = মৌলিক অর্থনৈতিক সমস্যা...; ২য় পত্র = বাংলাদেশের অর্থনীতি...
+// ✅ অর্থনীতি ১ম পত্র (১ম অধ্যায় ৪০ পেজ)
 const econP1 = mkList("ec1", "economics/p1", [
   "মৌলিক অর্থনৈতিক সমস্যা",
   "ভোক্তা ও উৎপাদকের আচরণ",
@@ -594,7 +593,9 @@ const econP1 = mkList("ec1", "economics/p1", [
   "সামগ্রিক আয় ও ব্যয়",
   "মুদ্রা ও ব্যাংক"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/economics/p1-${i + 1}/` }));
+econP1[0].pages = 40; // মৌলিক অর্থনৈতিক সমস্যা = ৪০ পেজ
 
+// ✅ অর্থনীতি ২য় পত্র
 const econP2 = mkList("ec2", "economics/p2", [
   "বাংলাদেশের অর্থনীতি পরিচয়",
   "বাংলাদেশের কৃষি",
@@ -814,6 +815,12 @@ function saveCachedFileList(folder, files) {
   } catch (e) {}
 }
 
+// ✅ ফাইলের নাম থেকে পেজ নম্বর সঠিকভাবে বের করা (1 (12).jpg -> 12)
+function extractPageNumber(name) {
+  const m = name.match(/(\d+)(?=\.[^.]+$)/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
 async function fetchFileListFromGitHub(folder) {
   if (!isGitHubPages || !GH_REPO) return null;
   const apiPath = folderToApiPath(folder);
@@ -826,11 +833,7 @@ async function fetchFileListFromGitHub(folder) {
     const imgs = data
       .filter(item => item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
       .map(item => item.name)
-      .sort((a, b) => {
-        const na = parseFloat(a.replace(/[^0-9.]/g, "")) || 0;
-        const nb = parseFloat(b.replace(/[^0-9.]/g, "")) || 0;
-        return na - nb;
-      });
+      .sort((a, b) => extractPageNumber(a) - extractPageNumber(b));
     if (imgs.length === 0) return null;
     saveCachedFileList(folder, imgs);
     return imgs;
@@ -839,10 +842,14 @@ async function fetchFileListFromGitHub(folder) {
   }
 }
 
+// ✅ "1 (1).jpg" সহ সব নাম সাপোর্ট
 function imgCandidateUrls(folder, pageNum) {
   const v = ASSET_VERSION;
   const base = folder.endsWith("/") ? folder : folder + "/";
   return [
+    `${base}1 (${pageNum}).jpg?v=${v}`,
+    `${base}1 (${pageNum}).jpeg?v=${v}`,
+    `${base}1 (${pageNum}).png?v=${v}`,
     `${base}${pageNum}.jpg?v=${v}`,
     `${base}(${pageNum}).jpg?v=${v}`,
     `${base}${pageNum}.jpeg?v=${v}`,
@@ -1430,7 +1437,6 @@ stage.addEventListener('touchend', (e) => {
   isHorizontalSwipe = null;
 });
 
-// ================= ল্যাপটপে মাউস হুইল ও ডাবল-ক্লিক জুম =================
 stage.addEventListener('wheel', (e) => {
   e.preventDefault();
   if (e.deltaY < 0) {
