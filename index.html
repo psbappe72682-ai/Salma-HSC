@@ -115,7 +115,6 @@ body.dark-mode .install-note { color: #ccc; }
 .zoom-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; position: relative; }
 .zoom-viewport img { max-width: 100%; max-height: 100%; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
-/* ====== ল্যাপটপ / বড় স্ক্রিনের জন্য আলাদা রেসপন্সিভ ডিজাইন ====== */
 @media (min-width: 768px) {
   .modal-content.full-height {
     width: 100vw;
@@ -271,8 +270,8 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "9";
-const CACHE_NAME = "salma-hsc-v12";
+const ASSET_VERSION = "10";
+const CACHE_NAME = "salma-hsc-v13";
 const DEFAULT_PAGES = 6;
 
 // ================= সাউন্ড =================
@@ -458,13 +457,14 @@ const bangla2ndList = mkList("b2", "bangla-2nd", [
   "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
 ], DEFAULT_PAGES);
 
+// ✅ ICT বোর্ড বই: পেজ সংখ্যা 38, 36, 40, 34, 50, 28
 const ictBoardList = [
   { id: "ict_b_1", name: "বিশ্ব ও বাংলাদেশ প্রেক্ষিত", pages: 38, folder: "./pages/ict/board-1/", theme: "green" },
-  { id: "ict_b_2", name: "কমিউনিকেশন সিস্টেমস", pages: DEFAULT_PAGES, folder: "./pages/ict/board-2/", theme: "green" },
-  { id: "ict_b_3", name: "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", pages: DEFAULT_PAGES, folder: "./pages/ict/board-3/", theme: "green" },
-  { id: "ict_b_4", name: "ওয়েব ডিজাইন পরিচিতি", pages: DEFAULT_PAGES, folder: "./pages/ict/board-4/", theme: "green" },
-  { id: "ict_b_5", name: "প্রোগ্রামিং ভাষা", pages: DEFAULT_PAGES, folder: "./pages/ict/board-5/", theme: "green" },
-  { id: "ict_b_6", name: "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", pages: DEFAULT_PAGES, folder: "./pages/ict/board-6/", theme: "green" }
+  { id: "ict_b_2", name: "কমিউনিকেশন সিস্টেমস", pages: 36, folder: "./pages/ict/board-2/", theme: "green" },
+  { id: "ict_b_3", name: "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস", pages: 40, folder: "./pages/ict/board-3/", theme: "green" },
+  { id: "ict_b_4", name: "ওয়েব ডিজাইন পরিচিতি", pages: 34, folder: "./pages/ict/board-4/", theme: "green" },
+  { id: "ict_b_5", name: "প্রোগ্রামিং ভাষা", pages: 50, folder: "./pages/ict/board-5/", theme: "green" },
+  { id: "ict_b_6", name: "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", pages: 28, folder: "./pages/ict/board-6/", theme: "green" }
 ];
 
 const ictOtherList = mkList("ict_o", "ict/other", [
@@ -581,19 +581,8 @@ const socialWorkP2 = [
   { id: "sw2_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-10/", theme: "green" }
 ];
 
+// ✅ অর্থনীতি ঠিক করা হয়েছে: ১ম পত্র = মৌলিক অর্থনৈতিক সমস্যা...; ২য় পত্র = বাংলাদেশের অর্থনীতি...
 const econP1 = mkList("ec1", "economics/p1", [
-  "বাংলাদেশের অর্থনীতি পরিচয়",
-  "বাংলাদেশের কৃষি",
-  "বাংলাদেশের শিল্প",
-  "জনসংখ্যা, মানবসম্পদ",
-  "খাদ্য নিরাপত্তা",
-  "অর্থায়ন",
-  "মুদ্রানীতি",
-  "আন্তর্জাতিক বাণিজ্য",
-  "সরকারি অর্থব্যবস্থা",
-  "উন্নয়ন পরিকল্পনা"
-], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/economics/p1-${i + 1}/` }));
-const econP2 = mkList("ec2", "economics/p2", [
   "মৌলিক অর্থনৈতিক সমস্যা",
   "ভোক্তা ও উৎপাদকের আচরণ",
   "উৎপাদন, উৎপাদন ব্যয় ও আয়",
@@ -604,7 +593,20 @@ const econP2 = mkList("ec2", "economics/p2", [
   "খাজনা",
   "সামগ্রিক আয় ও ব্যয়",
   "মুদ্রা ও ব্যাংক"
-], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/economics/p2-${i + 1}/` }));
+], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/economics/p1-${i + 1}/` }));
+
+const econP2 = mkList("ec2", "economics/p2", [
+  "বাংলাদেশের অর্থনীতি পরিচয়",
+  "বাংলাদেশের কৃষি",
+  "বাংলাদেশের শিল্প",
+  "জনসংখ্যা, মানবসম্পদ",
+  "খাদ্য নিরাপত্তা",
+  "অর্থায়ন",
+  "মুদ্রানীতি",
+  "আন্তর্জাতিক বাণিজ্য",
+  "সরকারি অর্থব্যবস্থা",
+  "উন্নয়ন পরিকল্পনা"
+], DEFAULT_PAGES).map((t, i) => ({ ...t, folder: `./pages/economics/p2-${i + 1}/` }));
 
 const civicsP1 = mkList("cv1", "civics/p1", [
   "পৌরনীতি ও সুশাসন পরিচিতি",
@@ -799,11 +801,6 @@ function folderToApiPath(folder) {
   return folder.replace(/^\.\//, "").replace(/\/$/, "");
 }
 
-function getRepoBaseUrl() {
-  if (isGitHubPages && GH_REPO) return `./`;
-  return `./`;
-}
-
 function getCachedFileList(folder) {
   try {
     const raw = localStorage.getItem("salma_files_" + folder);
@@ -842,14 +839,14 @@ async function fetchFileListFromGitHub(folder) {
   }
 }
 
-// ================= ইমেজ URL বের করা (1.jpg এবং (1).jpg দুটোই সাপোর্ট) =================
 function imgCandidateUrls(folder, pageNum) {
   const v = ASSET_VERSION;
   const base = folder.endsWith("/") ? folder : folder + "/";
-  // আগে আগের মতো 1.jpg, না পেলে (1).jpg
   return [
     `${base}${pageNum}.jpg?v=${v}`,
     `${base}(${pageNum}).jpg?v=${v}`,
+    `${base}${pageNum}.jpeg?v=${v}`,
+    `${base}(${pageNum}).jpeg?v=${v}`,
     `${base}${pageNum}.png?v=${v}`,
     `${base}(${pageNum}).png?v=${v}`
   ];
@@ -1081,7 +1078,6 @@ function onPageImgLoad(img) {
 }
 
 function onPageImgError(img) {
-  // পরের candidate URL চেষ্টা করি
   const cands = JSON.parse(img.dataset.candidates || "[]");
   let nextIdx = parseInt(img.dataset.candIdx || "0", 10) + 1;
   if (nextIdx < cands.length) {
@@ -1166,7 +1162,6 @@ async function openReader(id, name, pages, folder) {
   document.getElementById('readerTitle').innerText = name;
   document.getElementById('readerSubtitle').innerText = `${currentSubjectName} • একাদশ-দ্বাদশ`;
 
-  // আগে ক্যাশ করা লিস্ট চেক করি
   const cachedList = getCachedFileList(folder);
   if (cachedList && cachedList.length > 0) {
     currentTopic.files = cachedList;
@@ -1175,7 +1170,6 @@ async function openReader(id, name, pages, folder) {
 
   renderBookSpread(currentPageIndex);
 
-  // GitHub API থেকে অটো লিস্ট আনি (ইন্টারনেট থাকলে)
   const apiList = await fetchFileListFromGitHub(folder);
   if (apiList && apiList.length > 0) {
     const changed = apiList.length !== currentTopic.pages || !currentTopic.files;
