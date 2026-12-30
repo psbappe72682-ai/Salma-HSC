@@ -1,5 +1,5 @@
-const CACHE_NAME = "salma-hsc-v14";
-const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.svg"];
+const CACHE_NAME = "salma-hsc-v16";
+const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.png", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)));
