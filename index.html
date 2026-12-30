@@ -3,28 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Salma-HSC Book</title>
+<title>Salma's Class Guide & Book</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#3f51b5">
-<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.png">
+<meta name="apple-mobile-web-app-title" content="Salma's Book">
 <style>
 :root { --primary: #3f51b5; --bg-color: #ffffff; --card-bg: #ffffff; --text-color: #222222; --border-color: #e0e0e0; --icon-bg: #eef1f9; --icon-color: #3f51b5; }
 body.dark-mode { --primary: #5c6bc0; --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #f1f1f1; --border-color: #333333; --icon-bg: #2c2c44; --icon-color: #9fa8da; }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 30px; }
-.header { background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; position: sticky; top: 0; z-index: 100; }
-.header-left { display: flex; align-items: center; gap: 14px; }
-.menu-btn, .more-btn { background: none; border: none; color: white; cursor: pointer; font-size: 20px; }
-.header-title { font-size: 20px; font-weight: 600; }
-.grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 16px; max-width: 650px; margin: 0 auto; }
+.grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 22px 16px 16px 16px; max-width: 650px; margin: 0 auto; }
 .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 34px 12px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
 .icon-box { width: 58px; height: 58px; background-color: var(--icon-bg); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
 .icon-box svg { width: 32px; height: 32px; stroke: var(--icon-color); fill: none; stroke-width: 1.7; }
 .card-title { font-size: 16px; font-weight: 600; text-align: center; }
 .credit-card { background-color: var(--card-bg); border-radius: 18px; padding: 26px 16px; margin: 18px auto 10px auto; text-align: center; border: 1px solid var(--border-color); max-width: 618px; }
 .credit-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #2e7d32; margin: 0 auto 14px auto; display: block; }
-.credit-name { color: #1b5e20; font-size: 22px; font-weight: 700; }
-.credit-role { color: #666; font-size: 15px; margin-bottom: 12px; }
+.credit-name { color: #1b5e20; font-size: 21px; font-weight: 700; }
+.credit-role { color: #666; font-size: 14px; margin-bottom: 10px; }
 .credit-desc { font-size: 14.5px; margin-bottom: 8px; }
 .credit-copy { color: #777; font-size: 14px; }
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: flex-end; justify-content: center; z-index: 200; }
@@ -137,14 +134,6 @@ body.dark-mode .install-note { color: #ccc; }
 </head>
 <body>
 
-<header class="header">
-  <div class="header-left">
-    <button class="menu-btn" onclick="openModal('settingsModal')">☰</button>
-    <span class="header-title">Salma-HSC Book</span>
-  </div>
-  <button class="more-btn" onclick="openModal('settingsModal')">⋮</button>
-</header>
-
 <main class="grid-container">
   <div class="card" onclick="openModal('guideModal')">
     <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="14" y2="16"></line></svg></div>
@@ -173,10 +162,10 @@ body.dark-mode .install-note { color: #ccc; }
 </main>
 
 <section class="credit-card">
-  <img src="./salma.jpg" alt="Salma Nafiz" class="credit-avatar" onerror="this.src='https://via.placeholder.com/150?text=Salma'">
-  <div class="credit-name">Salma Nafiz</div>
-  <div class="credit-role">Developer & Creator</div>
-  <div class="credit-desc">📒 Salma-HSC Book অ্যাপটি তৈরি ও ডিজাইন করেছেন <strong>Salma Nafiz</strong></div>
+  <img src="./icon.png" alt="Salma's Class Guide & Book" class="credit-avatar" onerror="this.src='./salma.jpg'">
+  <div class="credit-name">Salma's Class Guide & Book</div>
+  <div class="credit-role">Your Personal Study Library 📚</div>
+  <div class="credit-desc">📒 অ্যাপটি তৈরি ও ডিজাইন করেছেন <strong>Salma Nafiz</strong></div>
   <div class="credit-copy">© ২০২৬ • Made with ❤️</div>
 </section>
 
@@ -270,8 +259,8 @@ body.dark-mode .install-note { color: #ccc; }
 </div>
 
 <script>
-const ASSET_VERSION = "11";
-const CACHE_NAME = "salma-hsc-v14";
+const ASSET_VERSION = "13";
+const CACHE_NAME = "salma-hsc-v16";
 const DEFAULT_PAGES = 6;
 
 // ================= সাউন্ড =================
@@ -580,7 +569,6 @@ const socialWorkP2 = [
   { id: "sw2_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p2-10/", theme: "green" }
 ];
 
-// ✅ অর্থনীতি ১ম পত্র (১ম অধ্যায় ৪০ পেজ)
 const econP1 = mkList("ec1", "economics/p1", [
   "মৌলিক অর্থনৈতিক সমস্যা",
   "ভোক্তা ও উৎপাদকের আচরণ",
@@ -593,9 +581,8 @@ const econP1 = mkList("ec1", "economics/p1", [
   "সামগ্রিক আয় ও ব্যয়",
   "মুদ্রা ও ব্যাংক"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/economics/p1-${i + 1}/` }));
-econP1[0].pages = 40; // মৌলিক অর্থনৈতিক সমস্যা = ৪০ পেজ
+econP1[0].pages = 40;
 
-// ✅ অর্থনীতি ২য় পত্র
 const econP2 = mkList("ec2", "economics/p2", [
   "বাংলাদেশের অর্থনীতি পরিচয়",
   "বাংলাদেশের কৃষি",
@@ -793,7 +780,7 @@ let currentTabs = [];
 let currentLists = [];
 let currentTabIndex = 0;
 
-// ================= Auto Listing (GitHub API + localStorage ক্যাশ) =================
+// ================= Auto Listing =================
 const GH_OWNER = location.hostname.split('.')[0];
 const GH_REPO = location.pathname.split('/').filter(Boolean)[0] || "";
 const isGitHubPages = location.hostname.endsWith(".github.io");
@@ -801,7 +788,6 @@ const isGitHubPages = location.hostname.endsWith(".github.io");
 function folderToApiPath(folder) {
   return folder.replace(/^\.\//, "").replace(/\/$/, "");
 }
-
 function getCachedFileList(folder) {
   try {
     const raw = localStorage.getItem("salma_files_" + folder);
@@ -814,8 +800,6 @@ function saveCachedFileList(folder, files) {
     localStorage.setItem("salma_files_" + folder, JSON.stringify(files));
   } catch (e) {}
 }
-
-// ✅ ফাইলের নাম থেকে পেজ নম্বর সঠিকভাবে বের করা (1 (12).jpg -> 12)
 function extractPageNumber(name) {
   const m = name.match(/(\d+)(?=\.[^.]+$)/);
   return m ? parseInt(m[1], 10) : 0;
@@ -842,7 +826,6 @@ async function fetchFileListFromGitHub(folder) {
   }
 }
 
-// ✅ "1 (1).jpg" সহ সব নাম সাপোর্ট
 function imgCandidateUrls(folder, pageNum) {
   const v = ASSET_VERSION;
   const base = folder.endsWith("/") ? folder : folder + "/";
