@@ -1,4 +1,4 @@
-const CACHE_NAME = "salma-hsc-v21";
+const CACHE_NAME = "salma-hsc-v22";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./salma.jpg", "./icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -36,7 +36,6 @@ self.addEventListener("fetch", (e) => {
                   url.pathname.includes("/pages/") ||
                   url.pathname.includes("/guide-pages/");
 
-  // HTML ও কোর ফাইল: Network-First (সবসময় নতুন কোড আসবে)
   if (isDoc || isCore) {
     e.respondWith(
       fetch(e.request, { cache: "no-store" }).then((res) => {
@@ -54,7 +53,6 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // বই ও গাইডের ছবি: Cache-First (অফলাইনে সুপার ফাস্ট)
   if (isImage) {
     e.respondWith(
       caches.match(e.request).then((cached) => {
@@ -71,7 +69,6 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // বাকি সব: আগে ক্যাশ, পেছনে আপডেট
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const fetchPromise = fetch(e.request).then((res) => {
