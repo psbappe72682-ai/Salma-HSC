@@ -1941,4 +1941,146 @@ function applyZoomTransform() {
   img.style.transform = `translate(${zoomPanX}px, ${zoomPanY}px) scale(${zoomScale})`;
 }
 function clampPan() {
-  const
+  const vp = document.getElementById('zoomViewport').getBoundingClientRect();
+  const maxX = Math.max(0, (zoomScale - 1) * vp.width / 2);
+  const maxY = Math.max(0, (zoomScale - 1) * vp.height / 2);
+  zoomPanX = Math.min(maxX, Math.max(-maxX, zoomPanX));
+  zoomPanY = Math.min(maxY, Math.max(-maxY, zoomPanY));
+}
+function zoomBy(factor) {
+  zoomScale = Math.min(5, Math.max(1, zoomScale * factor));
+  if (zoomScale === 1) { zoomPanX = 0; zoomPanY = 0; }
+  clampPan();
+  applyZoomTransform();
+}
+function resetZoom() { zoomScale = 1; zoomPanX = 0; zoomPanY = 0; applyZoomTransform(); }
+function openZoom() {
+  const img = document.getElementById('zoomImg');
+  img.src = resolvePageUrls(currentPageIndex + 1)[0];
+  document.getElementById('zoomTitle').textContent = `পৃষ্ঠা ${currentPageIndex + 1} / ${currentTopic.pages}`;
+  zoomScale = 1; zoomPanX = 0; zoomPanY = 0;
+  applyZoomTransform();
+  document.getElementById('zoomOverlay').classList.add('active');
+}
+function closeZoom() { document.getElementById('zoomOverlay').classList.remove('active'); }
+
+const zoomViewport = document.getElementById('zoomViewport');
+zoomViewport.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    pinchStartScale = zoomScale;
+  } else if (e.touches.length === 1 && zoomScale > 1) {
+    isPanning = true;
+    panStartX = e.touches[0].clientX - zoomPanX;
+    panStartY = e.touches[0].clientY - zoomPanY;
+  }
+}, { passive: true });
+zoomViewport.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 2 && pinchStartDist > 0) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    zoomScale = Math.min(5, Math.max(1, pinchStartScale * d / pinchStartDist));
+    clampPan();
+    applyZoomTransform();
+    e.preventDefault();
+  } else if (isPanning && e.touches.length === 1) {
+    zoomPanX = e.touches[0].clientX - panStartX;
+    zoomPanY = e.touches[0].clientY - panStartY;
+    clampPan();
+    applyZoomTransform();
+    e.preventDefault();
+  }
+}, { passive: false });
+zoomViewport.addEventListener('touchend', (e) => {
+  if (e.touches.length < 2) pinchStartDist = 0;
+  if (e.touches.length === 0) {
+    isPanning = false;
+    if (zoomScale <= 1.02) { zoomScale = 1; zoomPanX = 0; zoomPanY = 0; applyZoomTransform(); }
+  }
+}, { passive: true });
+zoomViewport.addEventListener('click', () => {
+  const now = Date.now();
+  if (now - lastTapTime < 300) {
+    if (zoomScale > 1) resetZoom(); else zoomBy(2);
+  }
+  lastTapTime = now;
+});
+
+// ================= Immersive Fullscreen =================
+function toggleImmersive() {
+  const rv = document.getElementById('readerView');
+  rv.classList.toggle('immersive');
+  setTimeout(() => {
+    document.querySelectorAll('#bookHolder img').forEach(img => {
+      if (img.style.display === 'block') layoutCroppedImage(img);
+    });
+  }, 60);
+}
+
+// ================= PWA INSTALL =================
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+async function handleInstallClick() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice && choice.outcome === 'accepted') {
+      deferredInstallPrompt = null;
+      document.getElementById('installBtn').textContent = '✅ ইনস্টল হয়েছে';
+    }
+  } else {
+    alert("⚠️ ইনস্টল প্রম্পট এখনো তৈরি হয়নি।\n\n১. এই লিংকটি ফোনের Chrome ব্রাউজারে খুলুন।\n২. Chrome-এর ⋮ মেনুতে চাপুন।\n৩. 'Install app' বা 'Add to Home screen' সিলেক্ট করুন।\n৪. একবার খোলার পর হোম স্ক্রিনে অ্যাপ চলে আসবে।");
+  }
+}
+
+// ================= অন্যান্য =================
+document.getElementById('boardList').innerHTML = `<a href="#" class="subject-item"><span>ঢাকা বোর্ড প্রশ্ন (২০২৫)</span><span class="open-badge">ওপেন</span></a>`;
+document.getElementById('syllabusList').innerHTML = `<a href="#" class="subject-item"><span>মানবিক সিলেবাস ২০২৬</span><span class="open-badge">ওপেন</span></a>`;
+const gpaSubs = ["বাংলা", "ইংরেজি", "পৌরনীতি", "অর্থনীতি", "ইসলামের ইতিহাস", "আইসিটি"];
+document.getElementById('gpaSubjects').innerHTML = gpaSubs.map((s, i) => `
+  <div class="gpa-row"><span>${s}</span><select id="g_${i}"><option value="5">A+ (5)</option><option value="4">A (4)</option><option value="3.5">A- (3.5)</option><option value="3">B (3)</option><option value="0">F (0)</option></select></div>
+`).join('');
+function calculateGPA() {
+  let t = 0;
+  gpaSubs.forEach((_, i) => t += parseFloat(document.getElementById('g_' + i).value));
+  document.getElementById('gpaResult').innerText = `GPA: ${(t / gpaSubs.length).toFixed(2)} 🎉`;
+}
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  if (id === 'libraryModal') {
+    document.getElementById('libraryModalContent').classList.remove('in-reader');
+    saveNavState({ mode: "home" });
+  }
+}
+
+document.getElementById("soundSettingCheckbox").checked = soundEnabled;
+document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+
+window.addEventListener("resize", () => {
+  document.querySelectorAll('#bookHolder img').forEach(img => {
+    if (img.style.display === 'block') layoutCroppedImage(img);
+  });
+});
+
+// ================= SW Registration + Auto Update =================
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+    .then((reg) => { reg.update().catch(() => {}); })
+    .catch(() => {});
+
+  let swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swRefreshing) return;
+    if (sessionStorage.getItem('sw_updated_once') === '1') return;
+    sessionStorage.setItem('sw_updated_once', '1');
+    swRefreshing = true;
+    updateNavState();
+    setTimeout(() => location.reload(), 120);
+  });
+}
+</script>
+</body>
+</html>
