@@ -345,6 +345,47 @@ body.dark-mode .page-pill { background: #281647; color: var(--gold-2); }
 .reader-exit-fs { display: none; position: absolute; top: 12px; right: 12px; z-index: 50; background: rgba(60, 9, 108, 0.82); color: var(--gold-2); border: 1.5px solid var(--gold); border-radius: 50%; width: 38px; height: 38px; font-size: 17px; cursor: pointer; }
 .reader-view.immersive .reader-exit-fs { display: flex; align-items: center; justify-content: center; }
 #inlineZoomPill { display: none; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40; background: #3c096c; color: var(--gold-2); border: 1px solid var(--gold); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ================= রিডার মোড ক্লিন টপবার ================= */
+#libraryModalContent.in-reader .mode-banner { display: none !important; }
+#libraryModalContent.in-reader .reader-view { position: relative; }
+#libraryModalContent.in-reader .reader-topbar {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 0 !important; display: flex; align-items: flex-start; justify-content: space-between;
+  pointer-events: none; z-index: 30;
+}
+#libraryModalContent.in-reader .reader-top-left,
+#libraryModalContent.in-reader .reader-actions { pointer-events: auto; }
+#libraryModalContent.in-reader .reader-top-left {
+  display: flex !important; align-items: center; gap: 6px;
+  background: rgba(60, 9, 108, 0.84);
+  border: 1.5px solid var(--gold); border-radius: 14px;
+  padding: 5px 10px; max-width: 65%;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.guide-theme#libraryModalContent.in-reader .reader-top-left {
+  background: rgba(140, 82, 0, 0.9); border-color: #fff3cd;
+}
+#libraryModalContent.in-reader .reader-top-left .back-btn { font-size: 18px; padding: 0 4px 0 0; color: var(--gold-2); line-height: 1; }
+.guide-theme#libraryModalContent.in-reader .reader-top-left .back-btn { color: #fff8e1; }
+#libraryModalContent.in-reader .reader-top-left h3 { font-size: 13.5px; max-width: 44vw; color: #fff; margin: 0; }
+#libraryModalContent.in-reader .reader-top-left p { font-size: 10.5px; color: #f0e4ff; margin: 0; }
+.guide-theme#libraryModalContent.in-reader .reader-top-left p { color: #fff3d6; }
+#libraryModalContent.in-reader #cacheIndicator,
+#libraryModalContent.in-reader .reader-icon-btn[title="Zoom"],
+#libraryModalContent.in-reader .reader-icon-btn[title="ডার্ক মোড"],
+#libraryModalContent.in-reader .reader-icon-btn[title="সেটিংস"] { display: none !important; }
+#libraryModalContent.in-reader .reader-actions { gap: 8px; }
+#libraryModalContent.in-reader .reader-icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(60, 9, 108, 0.84); border: 1.5px solid var(--gold);
+  font-size: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.guide-theme#libraryModalContent.in-reader .reader-icon-btn {
+  background: rgba(140, 82, 0, 0.9); border-color: #fff3cd;
+}
+
 .subject-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--icon-bg); margin-bottom: 10px; border-radius: 12px; text-decoration: none; color: var(--text-color); font-weight: 500; border: 1px solid var(--border-color); }
 .open-badge { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: var(--gold-2); padding: 4px 10px; border-radius: 8px; font-size: 12px; border: 1px solid var(--gold); cursor: pointer; }
 .gpa-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -381,97 +422,6 @@ body.dark-mode .install-note { color: #d1b3ff; }
   .page-pill { max-width: 340px; margin: 0 auto; }
   .grid-container { max-width: 900px; }
   .credit-card { max-width: 868px; }
-}
-
-/* ================= রিডার মোড: ব্যানার লুকানো, বই/অধ্যায়ের নাম দৃশ্যমান, শুধু সাউন্ড ও ফুলস্ক্রিন ================= */
-#libraryModalContent.in-reader .mode-banner {
-  display: none !important;
-}
-#libraryModalContent.in-reader .reader-view {
-  position: relative;
-}
-#libraryModalContent.in-reader .reader-topbar {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 30;
-}
-#libraryModalContent.in-reader .reader-top-left,
-#libraryModalContent.in-reader .reader-actions {
-  pointer-events: auto;
-}
-#libraryModalContent.in-reader .reader-top-left {
-  display: flex !important;
-  align-items: center;
-  gap: 6px;
-  flex: 0 1 auto;
-  background: rgba(60, 9, 108, 0.84);
-  border: 1.5px solid var(--gold);
-  border-radius: 14px;
-  padding: 5px 10px;
-  max-width: 65%;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left {
-  background: rgba(140, 82, 0, 0.9);
-  border-color: #fff3cd;
-}
-#libraryModalContent.in-reader .reader-top-left .back-btn {
-  font-size: 18px;
-  padding: 0 4px 0 0;
-  color: var(--gold-2);
-  line-height: 1;
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left .back-btn {
-  color: #fff8e1;
-}
-#libraryModalContent.in-reader .reader-top-left h3 {
-  font-size: 13.5px;
-  max-width: 44vw;
-  color: #fff;
-  margin: 0;
-}
-#libraryModalContent.in-reader .reader-top-left p {
-  font-size: 10.5px;
-  color: #f0e4ff;
-  margin: 0;
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left p {
-  color: #fff3d6;
-}
-#libraryModalContent.in-reader #cacheIndicator,
-#libraryModalContent.in-reader .reader-icon-btn[title="Zoom"],
-#libraryModalContent.in-reader .reader-icon-btn[title="ডার্ক মোড"],
-#libraryModalContent.in-reader .reader-icon-btn[title="সেটিংস"] {
-  display: none !important;
-}
-#libraryModalContent.in-reader .reader-actions {
-  gap: 8px;
-}
-#libraryModalContent.in-reader .reader-icon-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(60, 9, 108, 0.84);
-  border: 1.5px solid var(--gold);
-  font-size: 18px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-.guide-theme#libraryModalContent.in-reader .reader-icon-btn {
-  background: rgba(140, 82, 0, 0.9);
-  border-color: #fff3cd;
-}
-#libraryModalContent.in-reader .reader-view.immersive .reader-topbar {
-  display: none !important;
 }
 </style>
 </head>
@@ -615,8 +565,8 @@ body.dark-mode .install-note { color: #d1b3ff; }
 </div>
 
 <script>
-const ASSET_VERSION = "20";
-const CACHE_NAME = "salma-hsc-v22";
+const ASSET_VERSION = "21";
+const CACHE_NAME = "salma-hsc-v23";
 const DEFAULT_PAGES = 6;
 const SPLASH_DURATION = 2400;
 const NAV_STATE_KEY = "salma_nav_state_v2";
@@ -1263,8 +1213,8 @@ function applyModeTheme() {
 
 function openLibrary(mode) {
   currentMode = mode || "book";
-  applyModeTheme();
   document.getElementById("libraryModalContent").classList.remove("in-reader");
+  applyModeTheme();
   document.getElementById("bookListView").classList.remove("hidden");
   document.getElementById("chapterView").classList.remove("active");
   document.getElementById("readerView").classList.remove("active");
@@ -1276,8 +1226,8 @@ function openLibrary(mode) {
 
 function toggleLibraryMode() {
   currentMode = currentMode === "guide" ? "book" : "guide";
-  applyModeTheme();
   document.getElementById("libraryModalContent").classList.remove("in-reader");
+  applyModeTheme();
   document.getElementById("bookListView").classList.remove("hidden");
   document.getElementById("chapterView").classList.remove("active");
   document.getElementById("readerView").classList.remove("active");
@@ -1296,19 +1246,24 @@ function folderToApiPath(folder) {
 }
 function getCachedFileList(folder) {
   try {
-    const raw = localStorage.getItem("salma_files_" + folder);
+    const raw = localStorage.getItem("salma_files_v2_" + folder);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return null;
 }
 function saveCachedFileList(folder, files) {
   try {
-    localStorage.setItem("salma_files_" + folder, JSON.stringify(files));
+    localStorage.setItem("salma_files_v2_" + folder, JSON.stringify(files));
   } catch (e) {}
 }
+
+// ✅ ব্র্যাকেটের ভেতরের নম্বরকে অগ্রাধিকার দেয়: "1 (12).jpg" -> 12
 function extractPageNumber(name) {
-  const m = name.match(/(\d+)(?=\.[^.]+$)/);
-  return m ? parseInt(m[1], 10) : 0;
+  const inner = name.match(/\((\d+)\)/);
+  if (inner) return parseInt(inner[1], 10);
+  const beforeExt = name.match(/(\d+)(?=\.[^.]+$)/);
+  if (beforeExt) return parseInt(beforeExt[1], 10);
+  return 0;
 }
 
 async function fetchFileListFromGitHub(folder) {
@@ -1323,7 +1278,12 @@ async function fetchFileListFromGitHub(folder) {
     const imgs = data
       .filter(item => item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
       .map(item => item.name)
-      .sort((a, b) => extractPageNumber(a) - extractPageNumber(b));
+      .sort((a, b) => {
+        const na = extractPageNumber(a);
+        const nb = extractPageNumber(b);
+        if (na !== nb) return na - nb;
+        return a.localeCompare(b, undefined, { numeric: true });
+      });
     if (imgs.length === 0) return null;
     saveCachedFileList(folder, imgs);
     return imgs;
@@ -1981,145 +1941,4 @@ function applyZoomTransform() {
   img.style.transform = `translate(${zoomPanX}px, ${zoomPanY}px) scale(${zoomScale})`;
 }
 function clampPan() {
-  const vp = document.getElementById('zoomViewport').getBoundingClientRect();
-  const maxX = Math.max(0, (zoomScale - 1) * vp.width / 2);
-  const maxY = Math.max(0, (zoomScale - 1) * vp.height / 2);
-  zoomPanX = Math.min(maxX, Math.max(-maxX, zoomPanX));
-  zoomPanY = Math.min(maxY, Math.max(-maxY, zoomPanY));
-}
-function zoomBy(factor) {
-  zoomScale = Math.min(5, Math.max(1, zoomScale * factor));
-  if (zoomScale === 1) { zoomPanX = 0; zoomPanY = 0; }
-  clampPan();
-  applyZoomTransform();
-}
-function resetZoom() { zoomScale = 1; zoomPanX = 0; zoomPanY = 0; applyZoomTransform(); }
-function openZoom() {
-  const img = document.getElementById('zoomImg');
-  img.src = resolvePageUrls(currentPageIndex + 1)[0];
-  document.getElementById('zoomTitle').textContent = `পৃষ্ঠা ${currentPageIndex + 1} / ${currentTopic.pages}`;
-  zoomScale = 1; zoomPanX = 0; zoomPanY = 0;
-  applyZoomTransform();
-  document.getElementById('zoomOverlay').classList.add('active');
-}
-function closeZoom() { document.getElementById('zoomOverlay').classList.remove('active'); }
-
-const zoomViewport = document.getElementById('zoomViewport');
-zoomViewport.addEventListener('touchstart', (e) => {
-  if (e.touches.length === 2) {
-    pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    pinchStartScale = zoomScale;
-  } else if (e.touches.length === 1 && zoomScale > 1) {
-    isPanning = true;
-    panStartX = e.touches[0].clientX - zoomPanX;
-    panStartY = e.touches[0].clientY - zoomPanY;
-  }
-}, { passive: true });
-zoomViewport.addEventListener('touchmove', (e) => {
-  if (e.touches.length === 2 && pinchStartDist > 0) {
-    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    zoomScale = Math.min(5, Math.max(1, pinchStartScale * d / pinchStartDist));
-    clampPan();
-    applyZoomTransform();
-    e.preventDefault();
-  } else if (isPanning && e.touches.length === 1) {
-    zoomPanX = e.touches[0].clientX - panStartX;
-    zoomPanY = e.touches[0].clientY - panStartY;
-    clampPan();
-    applyZoomTransform();
-    e.preventDefault();
-  }
-}, { passive: false });
-zoomViewport.addEventListener('touchend', (e) => {
-  if (e.touches.length < 2) pinchStartDist = 0;
-  if (e.touches.length === 0) {
-    isPanning = false;
-    if (zoomScale <= 1.02) { zoomScale = 1; zoomPanX = 0; zoomPanY = 0; applyZoomTransform(); }
-  }
-}, { passive: true });
-zoomViewport.addEventListener('click', () => {
-  const now = Date.now();
-  if (now - lastTapTime < 300) {
-    if (zoomScale > 1) resetZoom(); else zoomBy(2);
-  }
-  lastTapTime = now;
-});
-
-// ================= Immersive Fullscreen =================
-function toggleImmersive() {
-  const rv = document.getElementById('readerView');
-  rv.classList.toggle('immersive');
-  setTimeout(() => {
-    document.querySelectorAll('#bookHolder img').forEach(img => {
-      if (img.style.display === 'block') layoutCroppedImage(img);
-    });
-  }, 60);
-}
-
-// ================= PWA INSTALL =================
-let deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-});
-async function handleInstallClick() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    if (choice && choice.outcome === 'accepted') {
-      deferredInstallPrompt = null;
-      document.getElementById('installBtn').textContent = '✅ ইনস্টল হয়েছে';
-    }
-  } else {
-    alert("⚠️ ইনস্টল প্রম্পট এখনো তৈরি হয়নি।\n\n১. এই লিংকটি ফোনের Chrome ব্রাউজারে খুলুন।\n২. Chrome-এর ⋮ মেনুতে চাপুন।\n৩. 'Install app' বা 'Add to Home screen' সিলেক্ট করুন।\n৪. একবার খোলার পর হোম স্ক্রিনে অ্যাপ চলে আসবে।");
-  }
-}
-
-// ================= অন্যান্য =================
-document.getElementById('boardList').innerHTML = `<a href="#" class="subject-item"><span>ঢাকা বোর্ড প্রশ্ন (২০২৫)</span><span class="open-badge">ওপেন</span></a>`;
-document.getElementById('syllabusList').innerHTML = `<a href="#" class="subject-item"><span>মানবিক সিলেবাস ২০২৬</span><span class="open-badge">ওপেন</span></a>`;
-const gpaSubs = ["বাংলা", "ইংরেজি", "পৌরনীতি", "অর্থনীতি", "ইসলামের ইতিহাস", "আইসিটি"];
-document.getElementById('gpaSubjects').innerHTML = gpaSubs.map((s, i) => `
-  <div class="gpa-row"><span>${s}</span><select id="g_${i}"><option value="5">A+ (5)</option><option value="4">A (4)</option><option value="3.5">A- (3.5)</option><option value="3">B (3)</option><option value="0">F (0)</option></select></div>
-`).join('');
-function calculateGPA() {
-  let t = 0;
-  gpaSubs.forEach((_, i) => t += parseFloat(document.getElementById('g_' + i).value));
-  document.getElementById('gpaResult').innerText = `GPA: ${(t / gpaSubs.length).toFixed(2)} 🎉`;
-}
-function openModal(id) { document.getElementById(id).classList.add('active'); }
-function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
-  if (id === 'libraryModal') {
-    document.getElementById('libraryModalContent').classList.remove('in-reader');
-    saveNavState({ mode: "home" });
-  }
-}
-
-document.getElementById("soundSettingCheckbox").checked = soundEnabled;
-document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
-
-window.addEventListener("resize", () => {
-  document.querySelectorAll('#bookHolder img').forEach(img => {
-    if (img.style.display === 'block') layoutCroppedImage(img);
-  });
-});
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
-    .then((reg) => { reg.update().catch(() => {}); })
-    .catch(() => {});
-
-  let swRefreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (swRefreshing) return;
-    if (sessionStorage.getItem('sw_updated_once') === '1') return;
-    sessionStorage.setItem('sw_updated_once', '1');
-    swRefreshing = true;
-    updateNavState();
-    setTimeout(() => location.reload(), 120);
-  });
-}
-</script>
-</body>
-</html>
+  const
