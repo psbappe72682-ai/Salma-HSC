@@ -75,7 +75,7 @@ body.dark-mode {
   0% { left: -120%; }
   100% { left: 130%; }
 }
-@keyframes goldPulse {
+@keyframes glowPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(245, 176, 65, 0.35); }
   50% { box-shadow: 0 0 0 8px rgba(245, 176, 65, 0); }
 }
@@ -127,17 +127,14 @@ body.dark-mode {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================= হোম কার্ড (প্রিমিয়াম গ্লাস + অ্যানিমেশন) ================= */
+/* ================= হোম কার্ড ================= */
 .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 22px 16px 16px 16px; max-width: 650px; margin: 0 auto; }
 .card {
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(245, 176, 65, 0.45);
-  border-radius: 20px;
-  padding: 30px 12px;
+  border-radius: 20px; padding: 30px 12px;
   display: flex; flex-direction: column; align-items: center; cursor: pointer;
   box-shadow: 0 6px 20px rgba(74, 20, 140, 0.10), inset 0 1px 0 rgba(255,255,255,0.65);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
@@ -160,10 +157,8 @@ body.dark-mode {
 .icon-box {
   width: 60px; height: 60px;
   background: linear-gradient(145deg, var(--icon-bg), rgba(255, 202, 40, 0.18));
-  border: 1.8px solid var(--gold);
-  border-radius: 16px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 14px;
+  border: 1.8px solid var(--gold); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
   box-shadow: 0 4px 12px rgba(245, 176, 65, 0.25);
   transition: transform 0.25s ease;
 }
@@ -175,14 +170,9 @@ body.dark-mode .card-title { color: var(--gold-2); }
 /* ================= ক্রেডিট কার্ড ================= */
 .credit-card {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 22px;
-  padding: 26px 16px;
-  margin: 18px auto 14px auto;
-  text-align: center;
-  border: 1.5px solid rgba(245, 176, 65, 0.5);
-  max-width: 618px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 22px; padding: 26px 16px; margin: 18px auto 14px auto; text-align: center;
+  border: 1.5px solid rgba(245, 176, 65, 0.5); max-width: 618px;
   box-shadow: 0 8px 24px rgba(74, 20, 140, 0.12);
   animation: fadeInUp 0.6s ease 0.4s both;
 }
@@ -194,22 +184,20 @@ body.dark-mode .credit-role { color: #d1b3ff; }
 .credit-desc { font-size: 14.5px; margin-bottom: 8px; }
 .credit-copy { color: #888; font-size: 14px; }
 
-/* ================= মোডাল ও বটম শিট ================= */
+/* ================= মোডাল ও বটম শিট (বড় করা হয়েছে) ================= */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(18, 4, 36, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   display: none; align-items: flex-end; justify-content: center; z-index: 200;
 }
 .modal-overlay.active { display: flex; animation: overlayFade 0.25s ease; }
 @keyframes overlayFade { from { opacity: 0; } to { opacity: 1; } }
 .modal-content {
   background: var(--card-solid); color: var(--text-color);
-  width: 100%; max-width: 600px; max-height: 92vh;
-  border-radius: 24px 24px 0 0; padding: 20px 16px;
-  overflow-y: auto;
-  border-top: 3px solid var(--gold);
+  width: 100%; max-width: 600px; max-height: 94vh;
+  border-radius: 24px 24px 0 0; padding: 18px 14px;
+  overflow-y: auto; border-top: 3px solid var(--gold);
   box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
   animation: sheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -217,60 +205,52 @@ body.dark-mode .credit-role { color: #d1b3ff; }
   from { transform: translateY(100%); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }
 }
-.modal-content.full-height { height: 92vh; max-height: 92vh; padding: 0 0 env(safe-area-inset-bottom, 0px) 0; overflow: hidden; display: flex; flex-direction: column; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 16px 16px 10px 16px; border-bottom: 2px solid var(--gold); }
-.modal-header h3 { font-size: 19px; color: var(--primary); font-weight: 800; }
+.modal-content.full-height {
+  height: 98vh;
+  height: 98dvh;
+  max-height: 98dvh;
+  padding: 0 0 env(safe-area-inset-bottom, 0px) 0;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  border-radius: 16px 16px 0 0;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 10px 14px 8px 14px; border-bottom: 1.5px solid var(--gold); }
+.modal-header h3 { font-size: 18px; color: var(--primary); font-weight: 800; }
 body.dark-mode .modal-header h3 { color: var(--gold-2); }
 .close-btn { background: none; border: none; font-size: 26px; color: var(--text-color); cursor: pointer; }
 
-/* ================= মোড ব্যানার (বই vs গাইড স্পষ্ট পার্থক্য) ================= */
+/* ================= মোড ব্যানার ================= */
 .mode-banner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
-  border-bottom: 1.5px solid rgba(255,255,255,0.25);
-  flex-shrink: 0;
+  gap: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+  border-bottom: 1.5px solid rgba(255,255,255,0.25); flex-shrink: 0;
 }
-.mode-banner.book-banner {
-  background: linear-gradient(135deg, #4a148c, #6a1b9a);
-  color: #fff;
-}
-.mode-banner.guide-banner {
-  background: linear-gradient(135deg, #b26a00, #f5b041);
-  color: #2b1600;
-}
+.mode-banner.book-banner { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #fff; }
+.mode-banner.guide-banner { background: linear-gradient(135deg, #b26a00, #f5b041); color: #2b1600; }
 .mode-switch-btn {
-  background: rgba(255,255,255,0.22);
-  color: inherit;
-  border: 1px solid rgba(255,255,255,0.5);
-  border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
+  background: rgba(255,255,255,0.22); color: inherit;
+  border: 1px solid rgba(255,255,255,0.5); border-radius: 999px;
+  padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .guide-banner .mode-switch-btn { border-color: rgba(43,22,0,0.45); background: rgba(255,255,255,0.35); }
 
 .book-list-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.book-body { padding: 14px 16px 40px 16px; overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
-.section-label { font-size: 15px; font-weight: 800; color: var(--primary); margin: 12px 0 8px 2px; display: flex; align-items: center; gap: 6px; }
+.book-body { padding: 10px 12px 34px 12px; overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
+.section-label { font-size: 15px; font-weight: 800; color: var(--primary); margin: 8px 0 8px 2px; display: flex; align-items: center; gap: 6px; }
 body.dark-mode .section-label { color: var(--gold-2); }
-.subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+.subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
 .subject-card {
-  border: 1.5px solid var(--primary);
-  border-radius: 16px; overflow: hidden;
-  background: var(--card-solid);
-  display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  border: 1.5px solid var(--primary); border-radius: 16px; overflow: hidden;
+  background: var(--card-solid); display: flex; flex-direction: column; align-items: center; cursor: pointer;
   box-shadow: 0 3px 10px rgba(74, 20, 140, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .subject-card:active { transform: scale(0.95); }
-.subject-top { width: 100%; padding: 14px 8px; display: flex; justify-content: center; }
+.subject-top { width: 100%; padding: 12px 6px; display: flex; justify-content: center; }
 .subject-circle { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #4a148c, #7b1fa2); color: var(--gold-2); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; box-shadow: 0 4px 10px rgba(74,20,140,0.25); }
-.subject-label { width: 100%; padding: 8px 6px; text-align: center; font-size: 13px; font-weight: 700; background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff; }
+.subject-label { width: 100%; padding: 8px 5px; text-align: center; font-size: 13.5px; font-weight: 700; background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff; }
 
-/* গাইড মোডের আলাদা অ্যাকসেন্ট */
 .modal-content.guide-theme .subject-card { border-color: #d98a00; }
 .modal-content.guide-theme .subject-circle { background: linear-gradient(135deg, #9a5b00, #e09b1a); color: #fff; border-color: #fff3cd; }
 .modal-content.guide-theme .subject-label { background: linear-gradient(135deg, #b26a00, #f5b041); color: #1f0f00; }
@@ -282,14 +262,10 @@ body.dark-mode .modal-content.guide-theme .section-label { color: var(--gold-2);
 .book-list-view.hidden { display: none; }
 .chapter-topbar {
   background: linear-gradient(135deg, #3c096c, #5a189a);
-  color: white; padding: 14px 16px;
-  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+  color: white; padding: 12px 14px; display: flex; align-items: center; gap: 12px; flex-shrink: 0;
   border-bottom: 2px solid var(--gold);
 }
-.guide-theme .chapter-topbar {
-  background: linear-gradient(135deg, #9a5b00, #d98a00);
-  border-bottom-color: #fff3cd;
-}
+.guide-theme .chapter-topbar { background: linear-gradient(135deg, #9a5b00, #d98a00); border-bottom-color: #fff3cd; }
 .back-btn { background: none; border: none; color: var(--gold-2); font-size: 24px; cursor: pointer; }
 .guide-theme .back-btn { color: #fff8e1; }
 .chapter-topbar h3 { font-size: 18px; font-weight: 700; color: #fff; }
@@ -298,22 +274,18 @@ body.dark-mode .modal-content.guide-theme .section-label { color: var(--gold-2);
 
 .chapter-tabs { display: flex; background: #3c096c; flex-shrink: 0; border-bottom: 2px solid var(--gold); }
 .guide-theme .chapter-tabs { background: #7a4800; border-bottom-color: #ffe082; }
-.chapter-tab { flex: 1; text-align: center; padding: 11px 8px; color: #e6d4ff; font-size: 15px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: background 0.2s, color 0.2s; }
+.chapter-tab { flex: 1; text-align: center; padding: 10px 8px; color: #e6d4ff; font-size: 15px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: background 0.2s, color 0.2s; }
 .chapter-tab.active { background: var(--gold); color: #3c096c; font-weight: 800; border-radius: 8px 8px 0 0; }
 .guide-theme .chapter-tab { color: #fff3d6; }
 .guide-theme .chapter-tab.active { background: #fff3cd; color: #7a4800; }
 
-.chapter-list { padding: 16px 16px 40px 16px; overflow-y: auto; flex: 1; background: var(--card-solid); -webkit-overflow-scrolling: touch; }
+.chapter-list { padding: 12px 12px 36px 12px; overflow-y: auto; flex: 1; background: var(--card-solid); -webkit-overflow-scrolling: touch; }
 .topic-pill {
-  position: relative; overflow: hidden;
-  display: block; width: 100%;
-  background: linear-gradient(135deg, #4a148c, #6a1b9a);
-  color: #ffffff;
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-  padding: 13px 14px; margin-bottom: 14px;
-  text-align: center; font-size: 16px; font-weight: 600;
-  cursor: pointer; line-height: 1.4;
+  position: relative; overflow: hidden; display: block; width: 100%;
+  background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff;
+  border: 2px solid var(--gold); border-radius: 999px;
+  padding: 12px 14px; margin-bottom: 12px; text-align: center;
+  font-size: 15.5px; font-weight: 600; cursor: pointer; line-height: 1.4;
   box-shadow: 0 3px 8px rgba(74, 20, 140, 0.18);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   animation: slideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -321,45 +293,27 @@ body.dark-mode .modal-content.guide-theme .section-label { color: var(--gold-2);
 .topic-pill:active { transform: scale(0.96); box-shadow: 0 1px 4px rgba(74,20,140,0.2); }
 .topic-pill.rect { border-radius: 8px; }
 .topic-pill.green { background: linear-gradient(135deg, #311b92, #4527a0); border-color: var(--gold-2); }
-.guide-theme .topic-pill {
-  background: linear-gradient(135deg, #b26a00, #f5b041);
-  color: #1f0f00;
-  border-color: #7a4800;
-  font-weight: 700;
-}
-.guide-theme .topic-pill.green {
-  background: linear-gradient(135deg, #8c5200, #d98a00);
-  color: #fff8e1;
-  border-color: #ffe082;
-}
-.topic-heading { text-align: center; font-weight: 800; color: var(--primary); margin: 8px 0 14px 0; font-size: 16px; }
+.guide-theme .topic-pill { background: linear-gradient(135deg, #b26a00, #f5b041); color: #1f0f00; border-color: #7a4800; font-weight: 700; }
+.guide-theme .topic-pill.green { background: linear-gradient(135deg, #8c5200, #d98a00); color: #fff8e1; border-color: #ffe082; }
+.topic-heading { text-align: center; font-weight: 800; color: var(--primary); margin: 6px 0 12px 0; font-size: 16px; }
 body.dark-mode .topic-heading { color: var(--gold-2); }
 
 /* ================= রিডার ================= */
 .reader-view { display: none; flex-direction: column; height: 100%; background: var(--card-solid); }
 .reader-view.active { display: flex; }
 .reader-topbar {
-  background: linear-gradient(135deg, #3c096c, #5a189a);
-  color: white; padding: 8px 10px;
-  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  border-bottom: 2px solid var(--gold); z-index: 5;
+  background: linear-gradient(135deg, #3c096c, #5a189a); color: white;
+  padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3); border-bottom: 2px solid var(--gold); z-index: 5;
   transition: background 0.3s ease;
 }
-.guide-theme .reader-topbar {
-  background: linear-gradient(135deg, #8c5200, #d98a00);
-  border-bottom-color: #fff3cd;
-}
+.guide-theme .reader-topbar { background: linear-gradient(135deg, #8c5200, #d98a00); border-bottom-color: #fff3cd; }
 .reader-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .reader-top-left .back-btn { font-size: 20px; line-height: 1; padding: 2px 4px; }
 .reader-top-left h3 { font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; color: #fff; }
 .reader-top-left p { font-size: 11px; opacity: 0.92; color: #f0e4ff; }
 .guide-theme .reader-top-left p { color: #fff3d6; }
-.mode-badge {
-  display: inline-block; font-size: 10px; font-weight: 800;
-  padding: 1px 6px; border-radius: 6px; margin-left: 4px; vertical-align: middle;
-  background: #ffca28; color: #3c096c;
-}
+.mode-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-left: 4px; vertical-align: middle; background: #ffca28; color: #3c096c; }
 .guide-theme .mode-badge { background: #3c096c; color: #ffca28; }
 .reader-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .reader-icon-btn { background: none; border: none; color: var(--gold-2); font-size: 15px; cursor: pointer; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 8px; transition: transform 0.15s, background 0.15s; }
@@ -373,11 +327,12 @@ body.dark-mode .reader-stage { background: #0b0414; }
 .page-placeholder { width: 100%; height: 100%; background: #fdfdfd; color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; border-left: 8px solid var(--primary); }
 .page-placeholder h4 { font-size: 22px; color: var(--primary); margin-bottom: 10px; }
 .page-placeholder p { font-size: 15px; color: #666; line-height: 1.6; max-width: 280px; }
+.page-placeholder small { margin-top: 10px; color: #888; font-size: 12px; word-break: break-all; }
 .spinner { width: 42px; height: 42px; border: 4px solid #e0d4f0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 16px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .page-sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.12), rgba(0,0,0,0.01) 20%, rgba(255,255,255,0.16) 88%, rgba(0,0,0,0.08)); pointer-events: none; opacity: 0.55; }
 .flip-shadow { position: absolute; inset: 0; background: linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 60%); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-.reader-bottombar { background: #f3e8ff; border-top: 2px solid var(--gold); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 5; }
+.reader-bottombar { background: #f3e8ff; border-top: 2px solid var(--gold); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 5; }
 .guide-theme .reader-bottombar { background: #fff5e1; border-top-color: #d98a00; }
 body.dark-mode .reader-bottombar { background: #1a0d2e; border-top-color: var(--gold); }
 .page-nav-btn { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: var(--gold-2); border: 1.5px solid var(--gold); border-radius: 14px; padding: 11px 19px; font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(74,20,140,0.25); transition: transform 0.12s ease, opacity 0.2s; }
@@ -442,12 +397,10 @@ body.dark-mode .install-note { color: #d1b3ff; }
 </div>
 
 <main class="grid-container">
-  <!-- গাইড কার্ড -->
   <div class="card" onclick="openLibrary('guide')">
     <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="14" y2="16"></line></svg></div>
     <span class="card-title">গাইড</span>
   </div>
-  <!-- বই কার্ড -->
   <div class="card" onclick="openLibrary('book')">
     <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"></path><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"></path></svg></div>
     <span class="card-title">বই</span>
@@ -478,10 +431,9 @@ body.dark-mode .install-note { color: #d1b3ff; }
   <div class="credit-copy">© ২০২৬ • Made with ❤️</div>
 </section>
 
-<!-- ================= একত্রিত লাইব্রেরি মোডাল (বই + গাইড, স্পষ্ট মোড ব্যানারসহ) ================= -->
+<!-- ================= লাইব্রেরি মোডাল ================= -->
 <div class="modal-overlay" id="libraryModal">
   <div class="modal-content full-height" id="libraryModalContent">
-    <!-- মোড ব্যানার -->
     <div class="mode-banner book-banner" id="modeBanner">
       <span id="modeBannerText">📚 মূল পাঠ্যবই (Board Book)</span>
       <button class="mode-switch-btn" id="modeSwitchBtn" onclick="toggleLibraryMode()">গাইডে যান →</button>
@@ -576,12 +528,15 @@ body.dark-mode .install-note { color: #d1b3ff; }
 </div>
 
 <script>
-const ASSET_VERSION = "16";
-const CACHE_NAME = "salma-hsc-v19";
+const ASSET_VERSION = "17";
+const CACHE_NAME = "salma-hsc-v20";
 const DEFAULT_PAGES = 6;
 const SPLASH_DURATION = 2400;
+const NAV_STATE_KEY = "salma_nav_state_v1";
 
+// ================= স্প্ল্যাশ + স্টেট রিস্টোর =================
 window.addEventListener("DOMContentLoaded", () => {
+  restoreNavState();
   const sp = document.getElementById("appSplash");
   if (sp) {
     setTimeout(() => {
@@ -590,6 +545,78 @@ window.addEventListener("DOMContentLoaded", () => {
     }, SPLASH_DURATION);
   }
 });
+
+function saveNavState(state) {
+  try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function loadNavState() {
+  try {
+    const raw = localStorage.getItem(NAV_STATE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function clearNavState() {
+  try { localStorage.removeItem(NAV_STATE_KEY); } catch (e) {}
+}
+function updateNavState() {
+  if (!document.getElementById("libraryModal").classList.contains("active")) {
+    saveNavState({ mode: "home" });
+    return;
+  }
+  const readerActive = document.getElementById("readerView").classList.contains("active");
+  const chapterActive = document.getElementById("chapterView").classList.contains("active");
+  if (readerActive && currentTopic && currentTopic.id) {
+    saveNavState({
+      mode: currentMode,
+      view: "reader",
+      subjectId: currentSubjectId,
+      subjectName: currentSubjectName,
+      tabIndex: currentTabIndex,
+      topicId: currentTopic.id,
+      topicName: currentTopic.name,
+      topicPages: currentTopic.pages,
+      topicRawFolder: currentTopic.rawFolder || currentTopic.folder,
+      pageIndex: currentPageIndex
+    });
+  } else if (chapterActive && currentSubjectId) {
+    saveNavState({
+      mode: currentMode,
+      view: "chapter",
+      subjectId: currentSubjectId,
+      subjectName: currentSubjectName,
+      tabIndex: currentTabIndex
+    });
+  } else {
+    saveNavState({ mode: currentMode, view: "list" });
+  }
+}
+
+function restoreNavState() {
+  const st = loadNavState();
+  if (!st || !st.mode || st.mode === "home") return;
+  currentMode = st.mode;
+  applyModeTheme();
+  renderCards("compulsoryGrid", compulsorySubjects);
+  renderCards("humanitiesGrid", humanitiesSubjects);
+  openModal("libraryModal");
+  if ((st.view === "chapter" || st.view === "reader") && st.subjectId && st.subjectName) {
+    openChapters(st.subjectId, st.subjectName);
+    if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
+      currentTabIndex = st.tabIndex;
+      renderChapterTabs();
+      renderChapterList();
+    }
+    if (st.view === "reader" && st.topicId) {
+      openReader(
+        st.topicId,
+        st.topicName || "অধ্যায়",
+        st.topicPages || DEFAULT_PAGES,
+        st.topicRawFolder || "./pages/default/1/",
+        typeof st.pageIndex === "number" ? st.pageIndex : 0
+      );
+    }
+  }
+}
 
 // ================= সাউন্ড =================
 let soundEnabled = true;
@@ -1100,14 +1127,23 @@ const chaptersData = {
   logic: { subtitle: "২০২৬ সালের নতুন বই", tabs: ["প্রথম পত্র", "দ্বিতীয় পত্র"], lists: [logicP1, logicP2] }
 };
 
+let currentSubjectId = "";
 let currentSubjectName = "";
-let currentTopic = { id: "", name: "", pages: 1, folder: "", files: null };
+let currentTopic = { id: "", name: "", pages: 1, folder: "", rawFolder: "", files: null };
 let currentPageIndex = 0;
 let isFlipping = false;
 let currentTabs = [];
 let currentLists = [];
 let currentTabIndex = 0;
 let currentMode = "book"; // "book" অথবা "guide"
+
+// ================= মোড অনুযায়ী আলাদা ফোল্ডার (বই vs গাইড) =================
+function getModeFolder(folder) {
+  if (currentMode === "guide") {
+    return folder.replace(/^\.\/pages\//, "./guide-pages/");
+  }
+  return folder;
+}
 
 function applyModeTheme() {
   const modalContent = document.getElementById("libraryModalContent");
@@ -1143,6 +1179,7 @@ function openLibrary(mode) {
   renderCards("compulsoryGrid", compulsorySubjects);
   renderCards("humanitiesGrid", humanitiesSubjects);
   openModal("libraryModal");
+  updateNavState();
 }
 
 function toggleLibraryMode() {
@@ -1153,6 +1190,7 @@ function toggleLibraryMode() {
   document.getElementById("readerView").classList.remove("active");
   renderCards("compulsoryGrid", compulsorySubjects);
   renderCards("humanitiesGrid", humanitiesSubjects);
+  updateNavState();
 }
 
 // ================= Auto Listing =================
@@ -1236,6 +1274,7 @@ function renderCards(containerId, list) {
 }
 
 function openChapters(id, name) {
+  currentSubjectId = id;
   currentSubjectName = name;
   document.getElementById('bookListView').classList.add('hidden');
   document.getElementById('readerView').classList.remove('active');
@@ -1257,6 +1296,7 @@ function openChapters(id, name) {
   }
   renderChapterTabs();
   renderChapterList();
+  updateNavState();
 }
 
 function renderChapterTabs() {
@@ -1276,6 +1316,7 @@ function switchTab(idx) {
   currentTabIndex = idx;
   renderChapterTabs();
   renderChapterList();
+  updateNavState();
 }
 
 function renderChapterList() {
@@ -1292,13 +1333,17 @@ function renderChapterList() {
 }
 
 function backToBookList() {
+  resetInlineZoom();
   document.getElementById('chapterView').classList.remove('active');
+  document.getElementById('readerView').classList.remove('active');
   document.getElementById('bookListView').classList.remove('hidden');
+  updateNavState();
 }
 function backToChapters() {
   resetInlineZoom();
   document.getElementById('readerView').classList.remove('active');
   document.getElementById('chapterView').classList.add('active');
+  updateNavState();
 }
 
 // ================= অফলাইন অটো-ক্যাশ =================
@@ -1454,7 +1499,7 @@ function onPageImgError(img) {
   const ph = document.getElementById(img.dataset.phId);
   if (ph) {
     ph.style.display = "flex";
-    ph.innerHTML = `<h4>পৃষ্ঠা ${img.dataset.pageNum} / ${currentTopic.pages}</h4><p>ছবি এখনো যোগ করা হয়নি</p>`;
+    ph.innerHTML = `<h4>পৃষ্ঠা ${img.dataset.pageNum} / ${currentTopic.pages}</h4><p>ছবি এখনো যোগ করা হয়নি</p><small>ফোল্ডার: ${currentTopic.folder}</small>`;
   }
 }
 
@@ -1517,9 +1562,10 @@ function preloadAdjacentPages(currentIdx) {
   }
 }
 
-async function openReader(id, name, pages, folder) {
-  currentTopic = { id, name, pages, folder, files: null };
-  currentPageIndex = 0;
+async function openReader(id, name, pages, rawFolder, initialPage = 0) {
+  const mappedFolder = getModeFolder(rawFolder);
+  currentTopic = { id, name, pages, folder: mappedFolder, rawFolder, files: null };
+  currentPageIndex = Math.max(0, initialPage || 0);
   preloadedUrls.clear();
   resetInlineZoom();
   document.getElementById('chapterView').classList.remove('active');
@@ -1528,25 +1574,29 @@ async function openReader(id, name, pages, folder) {
   const modeTxt = currentMode === "guide" ? "গাইড বই" : "মূল বই";
   document.getElementById('readerSubtitle').innerText = `${currentSubjectName} • ${modeTxt}`;
 
-  const cachedList = getCachedFileList(folder);
+  const cachedList = getCachedFileList(mappedFolder);
   if (cachedList && cachedList.length > 0) {
     currentTopic.files = cachedList;
     currentTopic.pages = cachedList.length;
+    if (currentPageIndex >= currentTopic.pages) currentPageIndex = 0;
   }
 
   renderBookSpread(currentPageIndex);
+  updateNavState();
 
-  const apiList = await fetchFileListFromGitHub(folder);
+  const apiList = await fetchFileListFromGitHub(mappedFolder);
   if (apiList && apiList.length > 0) {
     const changed = apiList.length !== currentTopic.pages || !currentTopic.files;
     currentTopic.files = apiList;
     currentTopic.pages = apiList.length;
+    if (currentPageIndex >= currentTopic.pages) currentPageIndex = 0;
     if (changed) {
       renderBookSpread(currentPageIndex);
+      updateNavState();
     }
   }
 
-  prefetchTopic(folder, currentTopic.pages, currentTopic.files);
+  prefetchTopic(mappedFolder, currentTopic.pages, currentTopic.files);
 }
 
 function makePageElement(pageNumber) {
@@ -1628,6 +1678,7 @@ function flipPage(step) {
   document.getElementById('prevPageBtn').disabled = currentPageIndex === 0;
   document.getElementById('nextPageBtn').disabled = currentPageIndex === currentTopic.pages - 1;
   preloadAdjacentPages(currentPageIndex);
+  updateNavState();
   setTimeout(() => {
     holder.innerHTML = `<div class="page-sheet" id="underSheet">${makePageElement(currentPageIndex + 1)}</div>`;
     isFlipping = false;
@@ -1644,6 +1695,7 @@ function jumpToPage(idx) {
     resetInlineZoom();
     currentPageIndex = idx;
     renderBookSpread(currentPageIndex);
+    updateNavState();
   }
 }
 
@@ -1788,6 +1840,7 @@ stage.addEventListener('touchend', (e) => {
       currentPageIndex += goingNext ? 1 : -1;
       isFlipping = false;
       renderBookSpread(currentPageIndex);
+      updateNavState();
     }, 290);
   } else {
     renderBookSpread(currentPageIndex);
@@ -1936,7 +1989,12 @@ function calculateGPA() {
   document.getElementById('gpaResult').innerText = `GPA: ${(t / gpaSubs.length).toFixed(2)} 🎉`;
 }
 function openModal(id) { document.getElementById(id).classList.add('active'); }
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  if (id === 'libraryModal') {
+    saveNavState({ mode: "home" });
+  }
+}
 
 document.getElementById("soundSettingCheckbox").checked = soundEnabled;
 document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
