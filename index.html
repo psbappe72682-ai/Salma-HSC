@@ -57,7 +57,6 @@ body.dark-mode {
   background-attachment: fixed;
 }
 
-/* ================= অ্যানিমেশন কীফ্রেম ================= */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(18px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -75,12 +74,8 @@ body.dark-mode {
   0% { left: -120%; }
   100% { left: 130%; }
 }
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 176, 65, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(245, 176, 65, 0); }
-}
 
-/* ================= কাস্টম স্প্ল্যাশ ================= */
+/* ================= স্প্ল্যাশ ================= */
 .app-splash {
   position: fixed; inset: 0; z-index: 9999;
   background: radial-gradient(circle at center, #5a189a 0%, #2e0a4e 62%, #160429 100%);
@@ -127,7 +122,7 @@ body.dark-mode {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================= হোম কার্ড ================= */
+/* ================= হোম ================= */
 .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 22px 16px 16px 16px; max-width: 650px; margin: 0 auto; }
 .card {
   position: relative; overflow: hidden;
@@ -167,7 +162,6 @@ body.dark-mode {
 .card-title { font-size: 16px; font-weight: 700; text-align: center; color: var(--primary); }
 body.dark-mode .card-title { color: var(--gold-2); }
 
-/* ================= ক্রেডিট কার্ড ================= */
 .credit-card {
   background: var(--card-bg);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -184,37 +178,43 @@ body.dark-mode .credit-role { color: #d1b3ff; }
 .credit-desc { font-size: 14.5px; margin-bottom: 8px; }
 .credit-copy { color: #888; font-size: 14px; }
 
-/* ================= মোডাল ও বটম শিট (বড় করা হয়েছে) ================= */
+/* ================= মোডাল (ফুল স্ক্রিন ফিক্স) ================= */
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(18, 4, 36, 0.62);
+  background: rgba(18, 4, 36, 0.72);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  display: none; align-items: flex-end; justify-content: center; z-index: 200;
+  display: none; align-items: stretch; justify-content: center; z-index: 200;
 }
 .modal-overlay.active { display: flex; animation: overlayFade 0.25s ease; }
 @keyframes overlayFade { from { opacity: 0; } to { opacity: 1; } }
 .modal-content {
   background: var(--card-solid); color: var(--text-color);
-  width: 100%; max-width: 600px; max-height: 94vh;
-  border-radius: 24px 24px 0 0; padding: 18px 14px;
+  width: 100%; max-width: 600px; max-height: 96vh;
+  border-radius: 20px 20px 0 0; padding: 18px 14px;
   overflow-y: auto; border-top: 3px solid var(--gold);
   box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
   animation: sheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  align-self: flex-end;
 }
 @keyframes sheetUp {
   from { transform: translateY(100%); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }
 }
+/* বই ও গাইড মোডাল = পুরো স্ক্রিন */
 .modal-content.full-height {
-  height: 98vh;
-  height: 98dvh;
-  max-height: 98dvh;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100vw;
+  max-width: 100vw;
   padding: 0 0 env(safe-area-inset-bottom, 0px) 0;
   overflow: hidden;
   display: flex; flex-direction: column;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
+  border-top: none;
+  align-self: stretch;
 }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 10px 14px 8px 14px; border-bottom: 1.5px solid var(--gold); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; padding: 8px 14px 6px 14px; border-bottom: 1.5px solid var(--gold); }
 .modal-header h3 { font-size: 18px; color: var(--primary); font-weight: 800; }
 body.dark-mode .modal-header h3 { color: var(--gold-2); }
 .close-btn { background: none; border: none; font-size: 26px; color: var(--text-color); cursor: pointer; }
@@ -222,7 +222,7 @@ body.dark-mode .modal-header h3 { color: var(--gold-2); }
 /* ================= মোড ব্যানার ================= */
 .mode-banner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+  gap: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700;
   border-bottom: 1.5px solid rgba(255,255,255,0.25); flex-shrink: 0;
 }
 .mode-banner.book-banner { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #fff; }
@@ -235,10 +235,10 @@ body.dark-mode .modal-header h3 { color: var(--gold-2); }
 .guide-banner .mode-switch-btn { border-color: rgba(43,22,0,0.45); background: rgba(255,255,255,0.35); }
 
 .book-list-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.book-body { padding: 10px 12px 34px 12px; overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
-.section-label { font-size: 15px; font-weight: 800; color: var(--primary); margin: 8px 0 8px 2px; display: flex; align-items: center; gap: 6px; }
+.book-body { padding: 8px 12px 30px 12px; overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
+.section-label { font-size: 15px; font-weight: 800; color: var(--primary); margin: 8px 0 10px 2px; display: flex; align-items: center; gap: 6px; }
 body.dark-mode .section-label { color: var(--gold-2); }
-.subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+.subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
 .subject-card {
   border: 1.5px solid var(--primary); border-radius: 16px; overflow: hidden;
   background: var(--card-solid); display: flex; flex-direction: column; align-items: center; cursor: pointer;
@@ -247,9 +247,9 @@ body.dark-mode .section-label { color: var(--gold-2); }
   animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .subject-card:active { transform: scale(0.95); }
-.subject-top { width: 100%; padding: 12px 6px; display: flex; justify-content: center; }
-.subject-circle { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #4a148c, #7b1fa2); color: var(--gold-2); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; box-shadow: 0 4px 10px rgba(74,20,140,0.25); }
-.subject-label { width: 100%; padding: 8px 5px; text-align: center; font-size: 13.5px; font-weight: 700; background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff; }
+.subject-top { width: 100%; padding: 16px 6px; display: flex; justify-content: center; }
+.subject-circle { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #4a148c, #7b1fa2); color: var(--gold-2); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; box-shadow: 0 4px 10px rgba(74,20,140,0.25); }
+.subject-label { width: 100%; padding: 9px 5px; text-align: center; font-size: 14px; font-weight: 700; background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff; }
 
 .modal-content.guide-theme .subject-card { border-color: #d98a00; }
 .modal-content.guide-theme .subject-circle { background: linear-gradient(135deg, #9a5b00, #e09b1a); color: #fff; border-color: #fff3cd; }
@@ -284,8 +284,8 @@ body.dark-mode .modal-content.guide-theme .section-label { color: var(--gold-2);
   position: relative; overflow: hidden; display: block; width: 100%;
   background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff;
   border: 2px solid var(--gold); border-radius: 999px;
-  padding: 12px 14px; margin-bottom: 12px; text-align: center;
-  font-size: 15.5px; font-weight: 600; cursor: pointer; line-height: 1.4;
+  padding: 13px 14px; margin-bottom: 12px; text-align: center;
+  font-size: 16px; font-weight: 600; cursor: pointer; line-height: 1.4;
   box-shadow: 0 3px 8px rgba(74, 20, 140, 0.18);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   animation: slideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -388,7 +388,6 @@ body.dark-mode .install-note { color: #d1b3ff; }
 </head>
 <body>
 
-<!-- ================= কাস্টম অ্যানিমেটেড স্প্ল্যাশ ================= -->
 <div id="appSplash" class="app-splash">
   <div class="splash-glow-ring"></div>
   <img src="./icon.png?v=2" alt="Salma's Class Guide & Book">
@@ -431,7 +430,6 @@ body.dark-mode .install-note { color: #d1b3ff; }
   <div class="credit-copy">© ২০২৬ • Made with ❤️</div>
 </section>
 
-<!-- ================= লাইব্রেরি মোডাল ================= -->
 <div class="modal-overlay" id="libraryModal">
   <div class="modal-content full-height" id="libraryModalContent">
     <div class="mode-banner book-banner" id="modeBanner">
@@ -528,13 +526,14 @@ body.dark-mode .install-note { color: #d1b3ff; }
 </div>
 
 <script>
-const ASSET_VERSION = "17";
-const CACHE_NAME = "salma-hsc-v20";
+const ASSET_VERSION = "18";
+const CACHE_NAME = "salma-hsc-v21";
 const DEFAULT_PAGES = 6;
 const SPLASH_DURATION = 2400;
-const NAV_STATE_KEY = "salma_nav_state_v1";
+const NAV_STATE_KEY = "salma_nav_state_v2";
 
-// ================= স্প্ল্যাশ + স্টেট রিস্টোর =================
+let isRestoringState = false;
+
 window.addEventListener("DOMContentLoaded", () => {
   restoreNavState();
   const sp = document.getElementById("appSplash");
@@ -547,6 +546,7 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 function saveNavState(state) {
+  if (isRestoringState) return;
   try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 function loadNavState() {
@@ -555,11 +555,10 @@ function loadNavState() {
     return raw ? JSON.parse(raw) : null;
   } catch (e) { return null; }
 }
-function clearNavState() {
-  try { localStorage.removeItem(NAV_STATE_KEY); } catch (e) {}
-}
 function updateNavState() {
-  if (!document.getElementById("libraryModal").classList.contains("active")) {
+  if (isRestoringState) return;
+  const modal = document.getElementById("libraryModal");
+  if (!modal || !modal.classList.contains("active")) {
     saveNavState({ mode: "home" });
     return;
   }
@@ -594,13 +593,14 @@ function updateNavState() {
 function restoreNavState() {
   const st = loadNavState();
   if (!st || !st.mode || st.mode === "home") return;
+  isRestoringState = true;
   currentMode = st.mode;
   applyModeTheme();
   renderCards("compulsoryGrid", compulsorySubjects);
   renderCards("humanitiesGrid", humanitiesSubjects);
   openModal("libraryModal");
   if ((st.view === "chapter" || st.view === "reader") && st.subjectId && st.subjectName) {
-    openChapters(st.subjectId, st.subjectName);
+    openChapters(st.subjectId, st.subjectName, true);
     if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
       currentTabIndex = st.tabIndex;
       renderChapterTabs();
@@ -612,10 +612,13 @@ function restoreNavState() {
         st.topicName || "অধ্যায়",
         st.topicPages || DEFAULT_PAGES,
         st.topicRawFolder || "./pages/default/1/",
-        typeof st.pageIndex === "number" ? st.pageIndex : 0
+        typeof st.pageIndex === "number" ? st.pageIndex : 0,
+        true
       );
     }
   }
+  isRestoringState = false;
+  updateNavState();
 }
 
 // ================= সাউন্ড =================
@@ -1135,9 +1138,9 @@ let isFlipping = false;
 let currentTabs = [];
 let currentLists = [];
 let currentTabIndex = 0;
-let currentMode = "book"; // "book" অথবা "guide"
+let currentMode = "book";
 
-// ================= মোড অনুযায়ী আলাদা ফোল্ডার (বই vs গাইড) =================
+// ================= বই vs গাইড আলাদা ফোল্ডার =================
 function getModeFolder(folder) {
   if (currentMode === "guide") {
     return folder.replace(/^\.\/pages\//, "./guide-pages/");
@@ -1273,7 +1276,7 @@ function renderCards(containerId, list) {
     </div>`).join('');
 }
 
-function openChapters(id, name) {
+function openChapters(id, name, skipSave = false) {
   currentSubjectId = id;
   currentSubjectName = name;
   document.getElementById('bookListView').classList.add('hidden');
@@ -1296,7 +1299,7 @@ function openChapters(id, name) {
   }
   renderChapterTabs();
   renderChapterList();
-  updateNavState();
+  if (!skipSave) updateNavState();
 }
 
 function renderChapterTabs() {
@@ -1499,7 +1502,7 @@ function onPageImgError(img) {
   const ph = document.getElementById(img.dataset.phId);
   if (ph) {
     ph.style.display = "flex";
-    ph.innerHTML = `<h4>পৃষ্ঠা ${img.dataset.pageNum} / ${currentTopic.pages}</h4><p>ছবি এখনো যোগ করা হয়নি</p><small>ফোল্ডার: ${currentTopic.folder}</small>`;
+    ph.innerHTML = `<h4>পৃষ্ঠা ${img.dataset.pageNum} / ${currentTopic.pages}</h4><p>${currentMode === 'guide' ? 'গাইড বইয়ের ছবি এখনো যোগ করা হয়নি' : 'বইয়ের ছবি এখনো যোগ করা হয়নি'}</p><small>ফোল্ডার: ${currentTopic.folder}</small>`;
   }
 }
 
@@ -1562,7 +1565,7 @@ function preloadAdjacentPages(currentIdx) {
   }
 }
 
-async function openReader(id, name, pages, rawFolder, initialPage = 0) {
+async function openReader(id, name, pages, rawFolder, initialPage = 0, skipSave = false) {
   const mappedFolder = getModeFolder(rawFolder);
   currentTopic = { id, name, pages, folder: mappedFolder, rawFolder, files: null };
   currentPageIndex = Math.max(0, initialPage || 0);
@@ -1582,7 +1585,7 @@ async function openReader(id, name, pages, rawFolder, initialPage = 0) {
   }
 
   renderBookSpread(currentPageIndex);
-  updateNavState();
+  if (!skipSave) updateNavState();
 
   const apiList = await fetchFileListFromGitHub(mappedFolder);
   if (apiList && apiList.length > 0) {
@@ -1592,7 +1595,7 @@ async function openReader(id, name, pages, rawFolder, initialPage = 0) {
     if (currentPageIndex >= currentTopic.pages) currentPageIndex = 0;
     if (changed) {
       renderBookSpread(currentPageIndex);
-      updateNavState();
+      if (!skipSave) updateNavState();
     }
   }
 
@@ -1619,16 +1622,18 @@ function makePageElement(pageNumber) {
 function renderBookSpread(pageIdx) {
   resetInlineZoom();
   const holder = document.getElementById('bookHolder');
-  const pageNum = pageIdx + 1;
-  const total = currentTopic.pages;
+  const total = currentTopic.pages || 1;
+  let safeIdx = Math.max(0, Math.min(pageIdx, total - 1));
+  currentPageIndex = safeIdx;
+  const pageNum = safeIdx + 1;
   holder.innerHTML = `<div class="page-sheet" id="underSheet">${makePageElement(pageNum)}</div>`;
   const select = document.getElementById('pageSelect');
   select.innerHTML = Array.from({ length: total }, (_, i) =>
-    `<option value="${i}" ${i === pageIdx ? 'selected' : ''}>পৃষ্ঠা ${i + 1} / ${total} ▾</option>`
+    `<option value="${i}" ${i === safeIdx ? 'selected' : ''}>পৃষ্ঠা ${i + 1} / ${total} ▾</option>`
   ).join('');
-  document.getElementById('prevPageBtn').disabled = pageIdx === 0;
-  document.getElementById('nextPageBtn').disabled = pageIdx === total - 1;
-  preloadAdjacentPages(pageIdx);
+  document.getElementById('prevPageBtn').disabled = safeIdx === 0;
+  document.getElementById('nextPageBtn').disabled = safeIdx === total - 1;
+  preloadAdjacentPages(safeIdx);
 }
 
 function flipPage(step) {
@@ -2005,8 +2010,21 @@ window.addEventListener("resize", () => {
   });
 });
 
+// ================= SW Registration + Auto Update =================
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { scope: './' });
+  navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+    .then((reg) => { reg.update().catch(() => {}); })
+    .catch(() => {});
+
+  let swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swRefreshing) return;
+    if (sessionStorage.getItem('sw_updated_once') === '1') return;
+    sessionStorage.setItem('sw_updated_once', '1');
+    swRefreshing = true;
+    updateNavState();
+    setTimeout(() => location.reload(), 120);
+  });
 }
 </script>
 </body>
