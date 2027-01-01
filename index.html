@@ -40,7 +40,7 @@ body.dark-mode {
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
 body {
   color: var(--text-color);
-  padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 30px;
   min-height: 100vh;
   background:
     radial-gradient(circle at 12% 8%, rgba(245, 176, 65, 0.20), transparent 36%),
@@ -204,11 +204,14 @@ body.dark-mode .credit-role { color: #d1b3ff; }
   height: 100vh;
   height: 100dvh;
   max-height: 100dvh;
-  width: 100vw; max-width: 100vw;
+  width: 100vw;
+  max-width: 100vw;
   padding: 0;
   overflow: hidden;
   display: flex; flex-direction: column;
-  border-radius: 0; border-top: none; align-self: stretch;
+  border-radius: 0;
+  border-top: none;
+  align-self: stretch;
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; padding: 8px 14px 6px 14px; border-bottom: 1.5px solid var(--gold); }
 .modal-header h3 { font-size: 18px; color: var(--primary); font-weight: 800; }
@@ -231,7 +234,10 @@ body.dark-mode .modal-header h3 { color: var(--gold-2); }
 .guide-banner .mode-switch-btn { border-color: rgba(43,22,0,0.45); background: rgba(255,255,255,0.35); }
 
 .book-list-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.book-body { padding: 8px 12px calc(30px + env(safe-area-inset-bottom, 0px)) 12px; overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
+.book-body {
+  padding: 8px 12px calc(30px + env(safe-area-inset-bottom, 0px)) 12px;
+  overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch;
+}
 .section-label { font-size: 15px; font-weight: 800; color: var(--primary); margin: 8px 0 10px 2px; display: flex; align-items: center; gap: 6px; }
 body.dark-mode .section-label { color: var(--gold-2); }
 .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
@@ -275,7 +281,10 @@ body.dark-mode .modal-content.guide-theme .section-label { color: var(--gold-2);
 .guide-theme .chapter-tab { color: #fff3d6; }
 .guide-theme .chapter-tab.active { background: #fff3cd; color: #7a4800; }
 
-.chapter-list { padding: 12px 12px calc(36px + env(safe-area-inset-bottom, 0px)) 12px; overflow-y: auto; flex: 1; background: var(--card-solid); -webkit-overflow-scrolling: touch; }
+.chapter-list {
+  padding: 12px 12px calc(36px + env(safe-area-inset-bottom, 0px)) 12px;
+  overflow-y: auto; flex: 1; background: var(--card-solid); -webkit-overflow-scrolling: touch;
+}
 .topic-pill {
   position: relative; overflow: hidden; display: block; width: 100%;
   background: linear-gradient(135deg, #4a148c, #6a1b9a); color: #ffffff;
@@ -327,7 +336,11 @@ body.dark-mode .reader-stage { background: #0b0414; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .page-sheet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.12), rgba(0,0,0,0.01) 20%, rgba(255,255,255,0.16) 88%, rgba(0,0,0,0.08)); pointer-events: none; opacity: 0.55; }
 .flip-shadow { position: absolute; inset: 0; background: linear-gradient(to left, rgba(0,0,0,0.45), rgba(0,0,0,0) 60%); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-.reader-bottombar { background: #f3e8ff; border-top: 2px solid var(--gold); padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 5; }
+.reader-bottombar {
+  background: #f3e8ff; border-top: 2px solid var(--gold);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 5;
+}
 .guide-theme .reader-bottombar { background: #fff5e1; border-top-color: #d98a00; }
 body.dark-mode .reader-bottombar { background: #1a0d2e; border-top-color: var(--gold); }
 .page-nav-btn { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: var(--gold-2); border: 1.5px solid var(--gold); border-radius: 14px; padding: 11px 19px; font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(74,20,140,0.25); transition: transform 0.12s ease, opacity 0.2s; }
@@ -342,6 +355,94 @@ body.dark-mode .page-pill { background: #281647; color: var(--gold-2); }
 .reader-exit-fs { display: none; position: absolute; top: 12px; right: 12px; z-index: 50; background: rgba(60, 9, 108, 0.82); color: var(--gold-2); border: 1.5px solid var(--gold); border-radius: 50%; width: 38px; height: 38px; font-size: 17px; cursor: pointer; }
 .reader-view.immersive .reader-exit-fs { display: flex; align-items: center; justify-content: center; }
 #inlineZoomPill { display: none; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40; background: #3c096c; color: var(--gold-2); border: 1px solid var(--gold); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ================= রিডার ফ্লোটিং টপ ব্যাজ (শুধু সাউন্ড ও ফুলস্ক্রিন) ================= */
+#libraryModalContent.in-reader .mode-banner {
+  display: none !important;
+}
+#libraryModalContent.in-reader .reader-view {
+  position: relative;
+}
+#libraryModalContent.in-reader .reader-topbar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 30;
+}
+#libraryModalContent.in-reader .reader-top-left,
+#libraryModalContent.in-reader .reader-actions {
+  pointer-events: auto;
+}
+#libraryModalContent.in-reader .reader-top-left {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  background: rgba(60, 9, 108, 0.84);
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 5px 10px;
+  max-width: 62%;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.guide-theme#libraryModalContent.in-reader .reader-top-left {
+  background: rgba(140, 82, 0, 0.9);
+  border-color: #fff3cd;
+}
+#libraryModalContent.in-reader .reader-top-left .back-btn {
+  font-size: 18px;
+  padding: 0 4px 0 0;
+  color: var(--gold-2);
+  line-height: 1;
+}
+.guide-theme#libraryModalContent.in-reader .reader-top-left .back-btn {
+  color: #fff8e1;
+}
+#libraryModalContent.in-reader .reader-top-left h3 {
+  font-size: 13.5px;
+  max-width: 42vw;
+  color: #fff;
+  margin: 0;
+}
+#libraryModalContent.in-reader .reader-top-left p {
+  font-size: 10.5px;
+  color: #f0e4ff;
+  margin: 0;
+}
+.guide-theme#libraryModalContent.in-reader .reader-top-left p {
+  color: #fff3d6;
+}
+#libraryModalContent.in-reader #cacheIndicator,
+#libraryModalContent.in-reader .reader-icon-btn[title="Zoom"],
+#libraryModalContent.in-reader .reader-icon-btn[title="ডার্ক মোড"],
+#libraryModalContent.in-reader .reader-icon-btn[title="সেটিংস"] {
+  display: none !important;
+}
+#libraryModalContent.in-reader .reader-actions {
+  gap: 8px;
+}
+#libraryModalContent.in-reader .reader-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(60, 9, 108, 0.84);
+  border: 1.5px solid var(--gold);
+  font-size: 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.guide-theme#libraryModalContent.in-reader .reader-icon-btn {
+  background: rgba(140, 82, 0, 0.9);
+  border-color: #fff3cd;
+}
+
 .subject-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--icon-bg); margin-bottom: 10px; border-radius: 12px; text-decoration: none; color: var(--text-color); font-weight: 500; border: 1px solid var(--border-color); }
 .open-badge { background: linear-gradient(135deg, #4a148c, #6a1b9a); color: var(--gold-2); padding: 4px 10px; border-radius: 8px; font-size: 12px; border: 1px solid var(--gold); cursor: pointer; }
 .gpa-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -365,62 +466,6 @@ body.dark-mode .install-note { color: #d1b3ff; }
 .zoom-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; position: relative; }
 .zoom-viewport img { max-width: 100%; max-height: 100%; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
-/* ===== রিডারে ওপরের ব্যানার লুকানো, বই ও অধ্যায়ের নাম ছোট ফ্লোটিং ব্যাজে ===== */
-#libraryModalContent.in-reader .mode-banner { display: none !important; }
-#libraryModalContent.in-reader .reader-view { position: relative; }
-#libraryModalContent.in-reader .reader-topbar {
-  position: absolute;
-  top: 8px; left: 8px; right: 8px;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  display: flex; align-items: flex-start; justify-content: space-between;
-  pointer-events: none; z-index: 30;
-}
-#libraryModalContent.in-reader .reader-top-left,
-#libraryModalContent.in-reader .reader-actions { pointer-events: auto; }
-#libraryModalContent.in-reader .reader-top-left {
-  display: flex !important; align-items: center; gap: 6px;
-  background: rgba(60, 9, 108, 0.86);
-  border: 1.5px solid var(--gold);
-  border-radius: 14px;
-  padding: 5px 10px;
-  max-width: 62%;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left {
-  background: rgba(140, 82, 0, 0.92);
-  border-color: #fff3cd;
-}
-#libraryModalContent.in-reader .reader-top-left .back-btn {
-  font-size: 18px; padding: 0 4px 0 0; color: var(--gold-2); line-height: 1;
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left .back-btn { color: #fff8e1; }
-#libraryModalContent.in-reader .reader-top-left h3 {
-  font-size: 13px; max-width: 40vw; color: #fff; margin: 0;
-}
-#libraryModalContent.in-reader .reader-top-left p {
-  font-size: 10px; color: #f0e4ff; margin: 0;
-}
-.guide-theme#libraryModalContent.in-reader .reader-top-left p { color: #fff3d6; }
-#libraryModalContent.in-reader #cacheIndicator,
-#libraryModalContent.in-reader .reader-icon-btn[title="Zoom"],
-#libraryModalContent.in-reader .reader-icon-btn[title="ডার্ক মোড"],
-#libraryModalContent.in-reader .reader-icon-btn[title="সেটিংস"] { display: none !important; }
-#libraryModalContent.in-reader .reader-actions { gap: 8px; }
-#libraryModalContent.in-reader .reader-icon-btn {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: rgba(60, 9, 108, 0.86);
-  border: 1.5px solid var(--gold);
-  font-size: 18px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-}
-.guide-theme#libraryModalContent.in-reader .reader-icon-btn {
-  background: rgba(140, 82, 0, 0.92);
-  border-color: #fff3cd;
-}
-
 @media (min-width: 768px) {
   .modal-content.full-height {
     width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh;
@@ -435,19 +480,12 @@ body.dark-mode .install-note { color: #d1b3ff; }
   .grid-container { max-width: 900px; }
   .credit-card { max-width: 868px; }
 
-  /* ল্যাপটপে টপ ব্যাজ যেন বড় ও ওভারল্যাপ না হয় */
-  #libraryModalContent.in-reader .reader-topbar {
-    top: 12px; left: 14px; right: 14px;
-  }
-  #libraryModalContent.in-reader .reader-top-left {
-    max-width: 430px; padding: 6px 12px;
-  }
-  #libraryModalContent.in-reader .reader-top-left h3 {
-    font-size: 14px; max-width: 300px;
-  }
+  /* ল্যাপটপে ফ্লোটিং ব্যাজ ছোট ও পাতার ওপর ওভারল্যাপ না হওয়া */
+  #libraryModalContent.in-reader .reader-stage { padding-top: 58px; }
+  #libraryModalContent.in-reader .reader-top-left { padding: 4px 8px; border-radius: 12px; max-width: 42%; }
+  #libraryModalContent.in-reader .reader-top-left h3 { font-size: 14px; max-width: 30vw; }
   #libraryModalContent.in-reader .reader-top-left p { font-size: 11px; }
-  #libraryModalContent.in-reader .reader-icon-btn { width: 40px; height: 40px; font-size: 18px; }
-  #libraryModalContent.in-reader .reader-stage { padding-top: 68px; }
+  #libraryModalContent.in-reader .reader-icon-btn { width: 34px; height: 34px; font-size: 16px; }
 }
 </style>
 </head>
@@ -596,9 +634,12 @@ const CACHE_NAME = "salma-hsc-v23";
 const DEFAULT_PAGES = 6;
 const SPLASH_DURATION = 2400;
 const NAV_STATE_KEY = "salma_nav_state_v3";
+const FILE_CACHE_PREFIX = "salma_files_v3_";
 
 let isRestoringState = false;
-let backTrapPushed = false;
+let isPopNavigating = false;
+
+try { history.replaceState({ view: "home" }, "", location.href); } catch (e) {}
 
 window.addEventListener("DOMContentLoaded", () => {
   restoreNavState();
@@ -611,36 +652,85 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// ================= History Back Trap =================
-function ensureBackTrap() {
-  if (!history.state || !history.state.salmaTrap) {
-    history.pushState({ salmaTrap: true }, "");
-    backTrapPushed = true;
+// ================= History Navigation =================
+function pushNav(state) {
+  if (isPopNavigating || isRestoringState) return;
+  try { history.pushState(state, "", location.href); } catch (e) {}
+}
+function replaceHistoryState(partial) {
+  if (isPopNavigating || isRestoringState) return;
+  if (!history.state) return;
+  try { history.replaceState({ ...history.state, ...partial }, "", location.href); } catch (e) {}
+}
+function syncHistoryReaderState() {
+  if (isPopNavigating || isRestoringState) return;
+  if (history.state && history.state.view === "reader") {
+    try {
+      history.replaceState({
+        ...history.state,
+        topicPages: currentTopic.pages,
+        pageIndex: currentPageIndex,
+        tabIndex: currentTabIndex,
+        subjectId: currentSubjectId,
+        subjectName: currentSubjectName,
+        mode: currentMode
+      }, "", location.href);
+    } catch (e) {}
   }
 }
-window.addEventListener("popstate", () => {
-  const libActive = document.getElementById("libraryModal").classList.contains("active");
-  if (!libActive) {
-    backTrapPushed = false;
+
+function closeLibrarySilently() {
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
+  document.getElementById("readerView").classList.remove("active");
+  document.getElementById("chapterView").classList.remove("active");
+  document.getElementById("bookListView").classList.remove("hidden");
+  document.getElementById("libraryModal").classList.remove("active");
+}
+
+function applyStateFromHistory(st) {
+  if (!st || !st.view || st.view === "home") {
+    closeLibrarySilently();
+    saveNavState({ mode: "home" });
     return;
   }
-  const zoomActive = document.getElementById("zoomOverlay").classList.contains("active");
-  if (zoomActive) {
-    closeZoom();
-    ensureBackTrap();
-    return;
+  isPopNavigating = true;
+  try {
+    if (st.mode) currentMode = st.mode;
+    applyModeTheme();
+    const modal = document.getElementById("libraryModal");
+    modal.classList.add("active");
+    if (st.view === "list") {
+      closeLibrarySilently();
+      modal.classList.add("active");
+      renderCards("compulsoryGrid", compulsorySubjects);
+      renderCards("humanitiesGrid", humanitiesSubjects);
+      saveNavState({ mode: currentMode, view: "list" });
+    } else if (st.view === "chapter") {
+      openChapters(st.subjectId, st.subjectName, true);
+      if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
+        currentTabIndex = st.tabIndex;
+        renderChapterTabs();
+        renderChapterList();
+      }
+      updateNavState();
+    } else if (st.view === "reader") {
+      openChapters(st.subjectId, st.subjectName, true);
+      if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
+        currentTabIndex = st.tabIndex;
+        renderChapterTabs();
+        renderChapterList();
+      }
+      openReader(st.topicId, st.topicName, st.topicPages, st.topicRawFolder, st.pageIndex || 0, true);
+      updateNavState();
+    }
+  } finally {
+    isPopNavigating = false;
   }
-  const readerActive = document.getElementById("readerView").classList.contains("active");
-  const chapterActive = document.getElementById("chapterView").classList.contains("active");
-  if (readerActive) {
-    backToChapters();
-    ensureBackTrap();
-  } else if (chapterActive) {
-    backToBookList();
-    ensureBackTrap();
-  } else {
-    closeModal('libraryModal');
-  }
+}
+
+window.addEventListener("popstate", (e) => {
+  applyStateFromHistory(e.state);
 });
 
 function saveNavState(state) {
@@ -688,36 +778,69 @@ function updateNavState() {
   }
 }
 
+function rebuildHistoryFromState(st) {
+  try {
+    history.replaceState({ view: "home" }, "", location.href);
+    if (!st || !st.mode || st.mode === "home") return;
+    history.pushState({ view: "list", mode: st.mode }, "", location.href);
+    if (st.view === "chapter" || st.view === "reader") {
+      history.pushState({
+        view: "chapter",
+        mode: st.mode,
+        subjectId: st.subjectId,
+        subjectName: st.subjectName,
+        tabIndex: st.tabIndex || 0
+      }, "", location.href);
+    }
+    if (st.view === "reader") {
+      history.pushState({
+        view: "reader",
+        mode: st.mode,
+        subjectId: st.subjectId,
+        subjectName: st.subjectName,
+        tabIndex: st.tabIndex || 0,
+        topicId: st.topicId,
+        topicName: st.topicName,
+        topicPages: st.topicPages,
+        topicRawFolder: st.topicRawFolder,
+        pageIndex: st.pageIndex || 0
+      }, "", location.href);
+    }
+  } catch (e) {}
+}
+
 function restoreNavState() {
   const st = loadNavState();
   if (!st || !st.mode || st.mode === "home") return;
   isRestoringState = true;
-  currentMode = st.mode;
-  applyModeTheme();
-  renderCards("compulsoryGrid", compulsorySubjects);
-  renderCards("humanitiesGrid", humanitiesSubjects);
-  openModal("libraryModal");
-  document.getElementById('libraryModalContent').classList.remove('in-reader');
-  ensureBackTrap();
-  if ((st.view === "chapter" || st.view === "reader") && st.subjectId && st.subjectName) {
-    openChapters(st.subjectId, st.subjectName, true);
-    if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
-      currentTabIndex = st.tabIndex;
-      renderChapterTabs();
-      renderChapterList();
+  try {
+    currentMode = st.mode;
+    applyModeTheme();
+    renderCards("compulsoryGrid", compulsorySubjects);
+    renderCards("humanitiesGrid", humanitiesSubjects);
+    openModal("libraryModal");
+    if ((st.view === "chapter" || st.view === "reader") && st.subjectId && st.subjectName) {
+      openChapters(st.subjectId, st.subjectName, true);
+      if (typeof st.tabIndex === "number" && st.tabIndex >= 0 && st.tabIndex < currentLists.length) {
+        currentTabIndex = st.tabIndex;
+        renderChapterTabs();
+        renderChapterList();
+      }
+      if (st.view === "reader" && st.topicId) {
+        openReader(
+          st.topicId,
+          st.topicName || "অধ্যায়",
+          st.topicPages || DEFAULT_PAGES,
+          st.topicRawFolder || "./pages/default/1/",
+          typeof st.pageIndex === "number" ? st.pageIndex : 0,
+          true
+        );
+      }
     }
-    if (st.view === "reader" && st.topicId) {
-      openReader(
-        st.topicId,
-        st.topicName || "অধ্যায়",
-        st.topicPages || DEFAULT_PAGES,
-        st.topicRawFolder || "./pages/default/1/",
-        typeof st.pageIndex === "number" ? st.pageIndex : 0,
-        true
-      );
-    }
+  } finally {
+    isRestoringState = false;
   }
-  isRestoringState = false;
+  rebuildHistoryFromState(st);
   updateNavState();
 }
 
@@ -890,20 +1013,20 @@ const bangla1stList = [
   { id: "b1_2", name: "বাংলা সাহিত্যপাঠ", pages: DEFAULT_PAGES, folder: "./pages/bangla-1st/2/" }
 ];
 
-// ✅ বাংলা ২য় পত্র (নতুন তালিকা অনুযায়ী)
+// ✅ বাংলা ২য় পত্রের নতুন লিস্ট
 const bangla2ndList = mkList("b2", "bangla-2nd", [
-  "প্রশ্ন-০১ বাংলা উচ্চারণের নিয়ম",
-  "প্রশ্ন-০২ বাংলা বানানের নিয়ম",
-  "প্রশ্ন-০৩ ব্যাকরণিক শব্দশ্রেণি",
-  "প্রশ্ন-০৪ উপসর্গ, প্রত্যয়, সমাস",
-  "প্রশ্ন-০৫ বাক্যতত্ত্ব",
-  "প্রশ্ন-০৬ বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ",
-  "প্রশ্ন-০৭ পারিভাষিক শব্দ, অনুবাদ",
-  "প্রশ্ন-০৮ দিনলিপি লিখন, অভিজ্ঞতা বর্ণন এবং ভাষণ, প্রতিবেদন",
-  "প্রশ্ন-০৯ বৈদ্যুতিন চিঠি, খুদে বার্তা এবং পত্রলিখন, আবেদনপত্র",
-  "প্রশ্ন-১০ সারাংশ, সারমর্ম, ভাব-সম্প্রসারণ",
-  "প্রশ্ন-১১ সংলাপ রচনা, খুদেগল্প রচনা",
-  "প্রশ্ন-১২ প্রবন্ধ-নিবন্ধ রচনা"
+  "ব্যাকরণ ও বাংলা ভাষা",
+  "ধ্বনি ও রূপতত্ত্ব",
+  "বাক্য ও বাগর্থতত্ত্ব",
+  "শব্দভাণ্ডার (সমার্থক, ভিন্নার্থক, সমোচ্চারিত, বিপরীতার্থক)",
+  "বাক্য সংকোচন, বাগ্ধারা ও প্রবাদ-প্রবচন",
+  "পরিভাষা ও অনুবাদ",
+  "রচনা (অনুচ্ছেদ, প্রবন্ধ-নিবন্ধ)",
+  "বিবরণ (দিনলিপি, অভিজ্ঞতা বর্ণন, খুদেগল্প)",
+  "চিঠিপত্র ও আবেদন (বৈদ্যুতিন চিঠি/খুদে বার্তা, পত্র/আবেদনপত্র/মানপত্র)",
+  "সারসংক্ষেপ ও ভাব-সম্প্রসারণ",
+  "ভাষণ, প্রতিবেদন ও সংলাপ",
+  "প্রুফ সংশোধন"
 ], DEFAULT_PAGES);
 
 const ictBoardList = [
@@ -951,26 +1074,23 @@ const engSList = engSolNames.map((name, i) => ({
   id: `eng_s_${i + 1}`, name, pages: DEFAULT_PAGES, folder: `./pages/english-1st/s${i + 1}/`
 }));
 
+// ✅ English 2nd Paper-এর নতুন লিস্ট
 const eng2ndList = mkList("eng2", "english-2nd", [
-  "Unit 01 - Use of Article",
-  "Unit 02 - Prepositions",
-  "Unit 03 - Gap Filling with Clues",
-  "Unit 04 - Completing Sentences",
-  "Unit 05 - Use of Verbs",
-  "Unit 06 - Changing Sentences",
-  "Unit 07 - Narrative Style",
-  "Unit 08 - Pronoun Agreement",
-  "Unit 09 - Use Of Modifiers",
-  "Unit 10 - Use Of Sentence Connectors",
-  "Unit 11 - Use Of Synonym and Antonym",
-  "Unit 12 - Punctuation",
-  "Unit 01 - Formal Letter E-mail",
-  "Unit 02 - Report Writing (For newspapers)",
-  "Unit 03 - Paragraphs",
-  "Unit 04 - Free Writing",
-  "Supplement For Admission Test",
-  "Model Test & Solutions",
-  "HSC Board Questions & Solutions"
+  "Articles & Prepositions",
+  "Special Use of Phrases/Words",
+  "Clauses, Phrases & Completing Sentences",
+  "Right Forms of Verbs",
+  "Changing Sentences",
+  "Narration/Speech",
+  "Pronoun Referencing",
+  "Modifiers",
+  "Sentence Connectors",
+  "Synonyms & Antonyms",
+  "Punctuation",
+  "Formal Letter & Email",
+  "Report Writing",
+  "Paragraph Writing",
+  "Composition Writing"
 ], DEFAULT_PAGES);
 
 const islamHistP1 = mkList("ih1", "islam-history/p1", [
@@ -1005,18 +1125,18 @@ const islamEduP2 = mkList("ie2", "islam-edu/p2", [
   "ইসলামের আন্তর্জাতিক ব্যবস্থা"
 ], DEFAULT_PAGES, "green").map((t, i) => ({ ...t, folder: `./pages/islam-edu/p2-${i + 1}/` }));
 
-// ✅ সমাজকর্ম: ১ম পত্র = প্রকৃতি ও পরিধি ... (p1), ২য় পত্র = বাংলাদেশে মৌলিক মানবিক চাহিদা ... (p2)
+// ✅ সমাজকর্ম: ১ম ও ২য় পত্র অদল-বদল ঠিক করা হয়েছে
 const socialWorkP1 = [
-  { id: "sw1_1", name: "প্রকৃতি ও পরিধি", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-1/" },
-  { id: "sw1_2", name: "সমাজকর্ম পেশার ঐতিহাসিক প্রেক্ষাপট", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-2/" },
-  { id: "sw1_3", name: "সমাজকর্মের মূল্যবোধ ও নীতিমালা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-3/" },
-  { id: "sw1_4", name: "সমাজকর্ম সম্পর্কিত প্রত্যয়সমূহ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-4/" },
-  { id: "sw1_5", name: "সমাজকর্ম জ্ঞানের শাখা ও পেশার সম্পর্ক", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-5/" },
-  { id: "sw1_6", name: "প্রথম পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-6/", headingBefore: true },
-  { id: "sw1_7", name: "দ্বিতীয় পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-7/" },
-  { id: "sw1_8", name: "তৃতীয় পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-8/" },
-  { id: "sw1_9", name: "সামাজিক নীতি ও পরিকল্পনা এবং সমাজকর্ম", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-9/" },
-  { id: "sw1_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-10/" }
+  { id: "sw1_1", name: "প্রকৃতি ও পরিধি", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-1/", theme: "green" },
+  { id: "sw1_2", name: "সমাজকর্ম পেশার ঐতিহাসিক প্রেক্ষাপট", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-2/", theme: "green" },
+  { id: "sw1_3", name: "সমাজকর্মের মূল্যবোধ ও নীতিমালা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-3/", theme: "green" },
+  { id: "sw1_4", name: "সমাজকর্ম সম্পর্কিত প্রত্যয়সমূহ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-4/", theme: "green" },
+  { id: "sw1_5", name: "সমাজকর্ম জ্ঞানের শাখা ও পেশার সম্পর্ক", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-5/", theme: "green" },
+  { id: "sw1_6", name: "প্রথম পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-6/", theme: "green", headingBefore: true },
+  { id: "sw1_7", name: "দ্বিতীয় পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-7/", theme: "green" },
+  { id: "sw1_8", name: "তৃতীয় পরচ্ছেদ", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-8/", theme: "green" },
+  { id: "sw1_9", name: "সামাজিক নীতি ও পরিকল্পনা এবং সমাজকর্ম", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-9/", theme: "green" },
+  { id: "sw1_10", name: "সমাজকর্ম পেশার সমস্যা ও সম্ভাবনা", pages: DEFAULT_PAGES, folder: "./pages/social-work/p1-10/", theme: "green" }
 ];
 
 const socialWorkP2 = mkList("sw2", "social-work/p2", [
@@ -1244,7 +1364,6 @@ let currentLists = [];
 let currentTabIndex = 0;
 let currentMode = "book";
 
-// ================= বই vs গাইড ফোল্ডার =================
 function getModeFolder(folder) {
   if (currentMode === "guide") {
     return folder.replace(/^\.\/pages\//, "./guide-pages/");
@@ -1280,26 +1399,29 @@ function applyModeTheme() {
 function openLibrary(mode) {
   currentMode = mode || "book";
   applyModeTheme();
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
   document.getElementById("bookListView").classList.remove("hidden");
   document.getElementById("chapterView").classList.remove("active");
   document.getElementById("readerView").classList.remove("active");
-  document.getElementById("libraryModalContent").classList.remove("in-reader");
   renderCards("compulsoryGrid", compulsorySubjects);
   renderCards("humanitiesGrid", humanitiesSubjects);
   openModal("libraryModal");
-  ensureBackTrap();
+  pushNav({ view: "list", mode: currentMode });
   updateNavState();
 }
 
 function toggleLibraryMode() {
   currentMode = currentMode === "guide" ? "book" : "guide";
   applyModeTheme();
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
   document.getElementById("bookListView").classList.remove("hidden");
   document.getElementById("chapterView").classList.remove("active");
   document.getElementById("readerView").classList.remove("active");
-  document.getElementById("libraryModalContent").classList.remove("in-reader");
   renderCards("compulsoryGrid", compulsorySubjects);
   renderCards("humanitiesGrid", humanitiesSubjects);
+  replaceHistoryState({ view: "list", mode: currentMode });
   updateNavState();
 }
 
@@ -1313,25 +1435,23 @@ function folderToApiPath(folder) {
 }
 function getCachedFileList(folder) {
   try {
-    const raw = localStorage.getItem("salma_files_" + folder);
+    const raw = localStorage.getItem(FILE_CACHE_PREFIX + folder);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return null;
 }
 function saveCachedFileList(folder, files) {
   try {
-    localStorage.setItem("salma_files_" + folder, JSON.stringify(files));
+    localStorage.setItem(FILE_CACHE_PREFIX + folder, JSON.stringify(files));
   } catch (e) {}
 }
 
-// ✅ বন্ধনীর ভেতরের নম্বরকে অগ্রাধিকার (1 (12).jpg -> 12)
+// ✅ ব্র্যাকেটের ভেতরের সংখ্যাকে প্রাধান্য দেওয়া (1 (10).jpg → 10)
 function extractPageNumber(name) {
   const paren = name.match(/\((\d+)\)/);
   if (paren) return parseInt(paren[1], 10);
   const m = name.match(/(\d+)(?=\.[^.]+$)/);
-  if (m) return parseInt(m[1], 10);
-  const any = name.match(/(\d+)/);
-  return any ? parseInt(any[1], 10) : 0;
+  return m ? parseInt(m[1], 10) : 0;
 }
 
 async function fetchFileListFromGitHub(folder) {
@@ -1346,10 +1466,7 @@ async function fetchFileListFromGitHub(folder) {
     const imgs = data
       .filter(item => item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
       .map(item => item.name)
-      .sort((a, b) => {
-        const diff = extractPageNumber(a) - extractPageNumber(b);
-        return diff !== 0 ? diff : a.localeCompare(b, undefined, { numeric: true });
-      });
+      .sort((a, b) => extractPageNumber(a) - extractPageNumber(b));
     if (imgs.length === 0) return null;
     saveCachedFileList(folder, imgs);
     return imgs;
@@ -1358,8 +1475,9 @@ async function fetchFileListFromGitHub(folder) {
   }
 }
 
-function buildBaseCandidates(base, pageNum) {
+function imgCandidateUrls(folder, pageNum) {
   const v = ASSET_VERSION;
+  const base = folder.endsWith("/") ? folder : folder + "/";
   return [
     `${base}1 (${pageNum}).jpg?v=${v}`,
     `${base}1 (${pageNum}).jpeg?v=${v}`,
@@ -1371,17 +1489,6 @@ function buildBaseCandidates(base, pageNum) {
     `${base}${pageNum}.png?v=${v}`,
     `${base}(${pageNum}).png?v=${v}`
   ];
-}
-
-function imgCandidateUrls(folder, pageNum) {
-  const base = folder.endsWith("/") ? folder : folder + "/";
-  const list = buildBaseCandidates(base, pageNum);
-  // সমাজকর্মে p1/p2 অদল-বদল হলেও কাজ করার জন্য ফলব্যাক
-  let alt = null;
-  if (base.includes("/social-work/p1-")) alt = base.replace("/social-work/p1-", "/social-work/p2-");
-  else if (base.includes("/social-work/p2-")) alt = base.replace("/social-work/p2-", "/social-work/p1-");
-  if (alt) list.push(...buildBaseCandidates(alt, pageNum));
-  return list;
 }
 
 function resolvePageUrls(pageNum) {
@@ -1405,10 +1512,11 @@ function renderCards(containerId, list) {
 function openChapters(id, name, skipSave = false) {
   currentSubjectId = id;
   currentSubjectName = name;
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
   document.getElementById('bookListView').classList.add('hidden');
   document.getElementById('readerView').classList.remove('active');
   document.getElementById('chapterView').classList.add('active');
-  document.getElementById('libraryModalContent').classList.remove('in-reader');
   document.getElementById('chapterSubjectName').innerText = name;
 
   const data = chaptersData[id];
@@ -1426,7 +1534,16 @@ function openChapters(id, name, skipSave = false) {
   }
   renderChapterTabs();
   renderChapterList();
-  if (!skipSave) updateNavState();
+  if (!skipSave) {
+    pushNav({
+      view: "chapter",
+      mode: currentMode,
+      subjectId: id,
+      subjectName: name,
+      tabIndex: currentTabIndex
+    });
+    updateNavState();
+  }
 }
 
 function renderChapterTabs() {
@@ -1446,6 +1563,13 @@ function switchTab(idx) {
   currentTabIndex = idx;
   renderChapterTabs();
   renderChapterList();
+  replaceHistoryState({
+    view: "chapter",
+    mode: currentMode,
+    subjectId: currentSubjectId,
+    subjectName: currentSubjectName,
+    tabIndex: currentTabIndex
+  });
   updateNavState();
 }
 
@@ -1463,16 +1587,21 @@ function renderChapterList() {
 }
 
 function backToBookList() {
+  if (history.state && history.state.view === "chapter") { history.back(); return; }
   resetInlineZoom();
-  document.getElementById('libraryModalContent').classList.remove('in-reader');
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
   document.getElementById('chapterView').classList.remove('active');
   document.getElementById('readerView').classList.remove('active');
   document.getElementById('bookListView').classList.remove('hidden');
   updateNavState();
 }
+
 function backToChapters() {
+  if (history.state && history.state.view === "reader") { history.back(); return; }
   resetInlineZoom();
-  document.getElementById('libraryModalContent').classList.remove('in-reader');
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.remove("in-reader");
   document.getElementById('readerView').classList.remove('active');
   document.getElementById('chapterView').classList.add('active');
   updateNavState();
@@ -1700,9 +1829,10 @@ async function openReader(id, name, pages, rawFolder, initialPage = 0, skipSave 
   currentPageIndex = Math.max(0, initialPage || 0);
   preloadedUrls.clear();
   resetInlineZoom();
+  const mc = document.getElementById("libraryModalContent");
+  if (mc) mc.classList.add("in-reader");
   document.getElementById('chapterView').classList.remove('active');
   document.getElementById('readerView').classList.add('active');
-  document.getElementById('libraryModalContent').classList.add('in-reader');
   document.getElementById('readerTitle').innerText = name;
   const modeTxt = currentMode === "guide" ? "গাইড বই" : "মূল বই";
   document.getElementById('readerSubtitle').innerText = `${currentSubjectName} • ${modeTxt}`;
@@ -1715,7 +1845,22 @@ async function openReader(id, name, pages, rawFolder, initialPage = 0, skipSave 
   }
 
   renderBookSpread(currentPageIndex);
-  if (!skipSave) updateNavState();
+
+  if (!skipSave) {
+    pushNav({
+      view: "reader",
+      mode: currentMode,
+      subjectId: currentSubjectId,
+      subjectName: currentSubjectName,
+      tabIndex: currentTabIndex,
+      topicId: id,
+      topicName: name,
+      topicPages: pages,
+      topicRawFolder: rawFolder,
+      pageIndex: currentPageIndex
+    });
+    updateNavState();
+  }
 
   const apiList = await fetchFileListFromGitHub(mappedFolder);
   if (apiList && apiList.length > 0) {
@@ -1728,6 +1873,7 @@ async function openReader(id, name, pages, rawFolder, initialPage = 0, skipSave 
       if (!skipSave) updateNavState();
     }
   }
+  syncHistoryReaderState();
 
   prefetchTopic(mappedFolder, currentTopic.pages, currentTopic.files);
 }
@@ -1814,6 +1960,7 @@ function flipPage(step) {
   document.getElementById('nextPageBtn').disabled = currentPageIndex === currentTopic.pages - 1;
   preloadAdjacentPages(currentPageIndex);
   updateNavState();
+  syncHistoryReaderState();
   setTimeout(() => {
     holder.innerHTML = `<div class="page-sheet" id="underSheet">${makePageElement(currentPageIndex + 1)}</div>`;
     isFlipping = false;
@@ -1831,6 +1978,7 @@ function jumpToPage(idx) {
     currentPageIndex = idx;
     renderBookSpread(currentPageIndex);
     updateNavState();
+    syncHistoryReaderState();
   }
 }
 
@@ -1976,6 +2124,7 @@ stage.addEventListener('touchend', (e) => {
       isFlipping = false;
       renderBookSpread(currentPageIndex);
       updateNavState();
+      syncHistoryReaderState();
     }, 290);
   } else {
     renderBookSpread(currentPageIndex);
@@ -2037,7 +2186,6 @@ function openZoom() {
   zoomScale = 1; zoomPanX = 0; zoomPanY = 0;
   applyZoomTransform();
   document.getElementById('zoomOverlay').classList.add('active');
-  ensureBackTrap();
 }
 function closeZoom() { document.getElementById('zoomOverlay').classList.remove('active'); }
 
@@ -2126,14 +2274,18 @@ function calculateGPA() {
 }
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
   if (id === 'libraryModal') {
-    document.getElementById('libraryModalContent').classList.remove('in-reader');
-    saveNavState({ mode: "home" });
-    if (history.state && history.state.salmaTrap) {
+    const mc = document.getElementById('libraryModalContent');
+    if (mc) mc.classList.remove('in-reader');
+    if (history.state && history.state.view && history.state.view !== 'home') {
       history.back();
+      return;
     }
+    document.getElementById('libraryModal').classList.remove('active');
+    saveNavState({ mode: "home" });
+    return;
   }
+  document.getElementById(id).classList.remove('active');
 }
 
 document.getElementById("soundSettingCheckbox").checked = soundEnabled;
@@ -2145,7 +2297,7 @@ window.addEventListener("resize", () => {
   });
 });
 
-// ================= SW Registration =================
+// ================= SW Registration + Auto Update =================
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
     .then((reg) => { reg.update().catch(() => {}); })
